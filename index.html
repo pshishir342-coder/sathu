@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Only, SATHU ❤️</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Optional Confetti & Firebase SDKs (Wrapped safely so blocked or slow CDNs never stall rendering) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+
+    <script>
+        // Tailwind theme tokens for warm cream, blush, golden-peach, and calm teal accents
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            cream: '#FFF9F5',
+                            blush: '#FADADD',
+                            softRose: '#F6BDC6',
+                            peachGlow: '#FFE6D4',
+                            deepRose: '#D6456B',
+                            wineRose: '#6E1832',
+                            scrubTeal: '#0D9488',
+                            softTeal: '#CCFBF1'
+                        },
+                        fontFamily: {
+                            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'monospace']
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           BASE PALETTE & ROMANTICIZED LAYERED BACKDROP
+           ========================================================= */
+        :root {
+            --bg-cream: #FFF9F5;
+            --bg-blush: #FADADD;
+            --bg-peach: #FFE6D4;
+            --ink-wine: #6E1832;
+            --accent-rose: #D6456B;
+            --accent-teal: #0D9488;
+        }
+
+        html, body {
+            background-color: var(--bg-cream);
+            color: var(--ink-wine);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .romantic-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 14% 12%, rgba(255, 224, 204, 0.78) 0%, transparent 45%),
+                radial-gradient(circle at 86% 18%, rgba(250, 218, 221, 0.8) 0%, transparent 48%),
+                radial-gradient(circle at 50% 84%, rgba(255, 237, 219, 0.72) 0%, transparent 54%),
+                linear-gradient(155deg, #FFF9F5 0%, #FFF2EE 48%, #FCE6EC 100%);
+        }
+
+        .ambient-beam {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(54px);
+            opacity: 0.42;
+            animation: gentleDrift 18s ease-in-out infinite alternate;
+        }
+
+        .ambient-beam-rose {
+            width: 32rem;
+            height: 22rem;
+            top: -5rem;
+            right: -6rem;
+            background: radial-gradient(circle, rgba(246, 189, 198, 0.68), rgba(214, 69, 107, 0.08) 70%, transparent);
+        }
+
+        .ambient-beam-peach {
+            width: 30rem;
+            height: 20rem;
+            bottom: 6%;
+            left: -7rem;
+            background: radial-gradient(circle, rgba(255, 213, 182, 0.75), rgba(255, 237, 219, 0.12) 70%, transparent);
+            animation-delay: -6s;
+        }
+
+        .ambient-beam-ivory {
+            width: 26rem;
+            height: 26rem;
+            top: 38%;
+            left: 32%;
+            background: radial-gradient(circle, rgba(255, 252, 248, 0.82), rgba(250, 218, 221, 0.14) 72%, transparent);
+            animation-delay: -11s;
+        }
+
+        @keyframes gentleDrift {
+            0% { transform: translate3d(0px, 0px, 0) scale(1); }
+            50% { transform: translate3d(16px, -12px, 0) scale(1.04); }
+            100% { transform: translate3d(-12px, 10px, 0) scale(0.98); }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(106vh) translateX(0px) scale(0.84) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.5; }
+            50% { transform: translateY(45vh) translateX(12px) scale(1) rotate(10deg); }
+            85% { opacity: 0.42; }
+            100% {
+                transform: translateY(-14vh) translateX(-10px) scale(1.12) rotate(22deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -42px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            user-select: none;
+            filter: drop-shadow(0 2px 8px rgba(214, 69, 107, 0.12));
+        }
+
+        @keyframes softSparklePulse {
+            0%, 100% { opacity: 0.18; transform: scale(0.85); }
+            50% { opacity: 0.62; transform: scale(1.18); }
+        }
+
+        .soft-light-orb {
+            position: fixed;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(250, 218, 221, 0.35) 55%, transparent 100%);
+            animation: softSparklePulse ease-in-out infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-beam,
+            .floating-heart,
+            .soft-light-orb,
+            .yes-warm-glow,
+            .gods-match-card,
+            .evil-smirk-anim {
+                animation: none !important;
+            }
+        }
+
+        /* Translucent Rose-Gold Cards */
+        .romantic-card {
+            background: rgba(255, 253, 250, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(214, 69, 107, 0.18);
+            box-shadow: 0 12px 34px -12px rgba(110, 24, 50, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .romantic-card-lift:hover {
+            transform: translateY(-3px);
+            border-color: rgba(214, 69, 107, 0.36);
+            box-shadow: 0 18px 40px -12px rgba(214, 69, 107, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        /* 3D Flip Card Styles */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 255px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        @keyframes warmGlow {
+            0%, 100% {
+                box-shadow: 0 6px 20px rgba(214, 69, 107, 0.35), 0 0 24px rgba(250, 218, 221, 0.85);
+            }
+            50% {
+                box-shadow: 0 10px 28px rgba(214, 69, 107, 0.58), 0 0 38px rgba(255, 230, 212, 0.95);
+            }
+        }
+
+        .yes-warm-glow {
+            animation: warmGlow 1.6s infinite ease-in-out;
+        }
+
+        /* =========================================================
+           RUNNING "NO" BUTTON CHARACTER & ANIMATIONS
+           ========================================================= */
+        #no-runner-wrapper {
+            transition: left 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+                        top 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.35s ease;
+            will-change: left, top, transform;
+        }
+
+        @keyframes smoothSprintBob {
+            0%, 100% { transform: translateY(0px) rotate(var(--lean-dir, -10deg)); }
+            50% { transform: translateY(-6px) rotate(var(--lean-dir, -10deg)); }
+        }
+
+        @keyframes gentlePant {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-2px) scale(1.03); }
+        }
+
+        .is-sprinting #no-btn {
+            animation: smoothSprintBob 0.22s infinite ease-in-out;
+        }
+
+        .is-panting #no-btn {
+            animation: gentlePant 0.45s infinite ease-in-out;
+        }
+
+        @keyframes legStrideA {
+            0%, 100% { transform: rotate(-36deg); }
+            50% { transform: rotate(36deg); }
+        }
+        @keyframes legStrideB {
+            0%, 100% { transform: rotate(36deg); }
+            50% { transform: rotate(-36deg); }
+        }
+        @keyframes armSwingA {
+            0%, 100% { transform: rotate(40deg); }
+            50% { transform: rotate(-40deg); }
+        }
+        @keyframes armSwingB {
+            0%, 100% { transform: rotate(-40deg); }
+            50% { transform: rotate(40deg); }
+        }
+
+        .runner-limbs {
+            opacity: 0;
+            transition: opacity 0.22s ease;
+            pointer-events: none;
+        }
+        .has-limbs .runner-limbs {
+            opacity: 1;
+        }
+
+        .is-sprinting .leg-left { animation: legStrideA 0.22s infinite ease-in-out; }
+        .is-sprinting .leg-right { animation: legStrideB 0.22s infinite ease-in-out; }
+        .is-sprinting .arm-left { animation: armSwingA 0.22s infinite ease-in-out; }
+        .is-sprinting .arm-right { animation: armSwingB 0.22s infinite ease-in-out; }
+
+        @keyframes sweatFloat {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.9; }
+            50% { transform: translateY(-4px) scale(1.15); opacity: 1; }
+        }
+        .sweat-anim {
+            animation: sweatFloat 0.5s infinite ease-in-out;
+        }
+
+        @keyframes dustTrail {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 0.9; }
+            100% { transform: translate(var(--dx, -26px), var(--dy, -16px)) scale(1.6); opacity: 0; }
+        }
+        .dust-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 15;
+            animation: dustTrail 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            user-select: none;
+        }
+
+        @keyframes bubblePop {
+            0% { opacity: 0; transform: translateY(10px) scale(0.82); }
+            70% { opacity: 1; transform: translateY(-3px) scale(1.04); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .speech-bubble-pop {
+            animation: bubblePop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes evilSmirkPulse {
+            0%, 100% { transform: scale(1) rotate(-4deg); }
+            50% { transform: scale(1.16) rotate(6deg); }
+        }
+        .evil-smirk-anim {
+            display: inline-block;
+            animation: evilSmirkPulse 0.85s infinite ease-in-out;
+        }
+
+        @keyframes godsMatchGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.35), 0 0 30px rgba(214, 69, 107, 0.25); }
+            50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.65), 0 0 46px rgba(214, 69, 107, 0.45); }
+        }
+        .gods-match-card {
+            animation: godsMatchGlow 1.8s infinite ease-in-out;
+        }
+
+        /* =========================================================
+           REVIEW & MARKUP MODE STYLES
+           ========================================================= */
+        body.markup-active {
+            cursor: crosshair;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #markup-canvas-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        body.markup-active #markup-canvas-layer {
+            pointer-events: auto;
+            touch-action: none;
+        }
+
+        .markup-box {
+            position: fixed;
+            border: 2.5px solid #D6456B;
+            background: rgba(214, 69, 107, 0.12);
+            border-radius: 10px;
+            z-index: 65;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+            box-shadow: 0 4px 16px rgba(110, 24, 50, 0.18);
+        }
+
+        .markup-box.selected {
+            border-color: #0D9488;
+            background: rgba(13, 148, 136, 0.14);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25), 0 8px 24px rgba(13, 148, 136, 0.25);
+        }
+
+        .markup-box-badge {
+            position: absolute;
+            top: -13px;
+            left: -2px;
+            background: #D6456B;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 4px 8px;
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(110, 24, 50, 0.3);
+        }
+
+        .markup-box.selected .markup-box-badge {
+            background: #0D9488;
+        }
+
+        .markup-box-note-preview {
+            position: absolute;
+            left: 0;
+            top: calc(100% + 6px);
+            max-width: 220px;
+            background: rgba(255, 249, 245, 0.96);
+            color: #6E1832;
+            border: 1.5px solid rgba(214, 69, 107, 0.35);
+            border-radius: 10px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.3;
+            box-shadow: 0 4px 12px rgba(110, 24, 50, 0.12);
+            pointer-events: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #markup-draft-box {
+            position: fixed;
+            border: 2.5px dashed #0D9488;
+            background: rgba(13, 148, 136, 0.14);
+            border-radius: 10px;
+            z-index: 66;
+            pointer-events: none;
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-cream text-wineRose font-sans antialiased selection:bg-blush selection:text-wineRose overflow-x-hidden relative">
+
+    <!-- Romanticized Layered Background & Gentle Ambient Effects -->
+    <div class="romantic-backdrop" aria-hidden="true">
+        <div class="ambient-beam ambient-beam-rose"></div>
+        <div class="ambient-beam ambient-beam-peach"></div>
+        <div class="ambient-beam ambient-beam-ivory"></div>
+    </div>
+    <div id="hearts-bg" class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 space-y-14 sm:space-y-20">
+
+        <!-- =========================================================
+             1. HERO SECTION: TO MY ONLY, SATHU
+             ========================================================= -->
+        <header id="hero-section" class="text-center space-y-5 pt-2 sm:pt-6">
+            <div class="inline-flex items-center gap-2 romantic-card px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-deepRose">
+                <span>🕯️ Warm Corner of Mine • For SATHU CHINNA</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold text-wineRose leading-tight tracking-tight">
+                to my only, <span class="italic text-deepRose block sm:inline">SATHU ❤️</span>
+            </h1>
+
+            <p class="max-w-xl mx-auto text-base sm:text-lg text-wineRose/85 font-medium leading-relaxed px-1">
+                Hey BANGARAMU, I made this warm little space just for you so you always have a soft place to rest your mind, laugh a little, and feel how much KANDAAA cares for you—no rush, no noise, just us.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                <a href="#heartbeat-section" class="inline-flex items-center gap-2 bg-gradient-to-r from-deepRose to-wineRose hover:opacity-95 text-white font-bold px-6 py-3 rounded-full shadow-md transition-all transform hover:-translate-y-0.5 text-sm sm:text-base">
+                    <span>Heartbeat Scanner 🩺</span>
+                </a>
+                <a href="#vouchers-section" class="inline-flex items-center gap-2 romantic-card romantic-card-lift text-wineRose font-bold px-5 py-3 rounded-full text-sm sm:text-base">
+                    <span>Care Vouchers 🎟️</span>
+                </a>
+                <a href="#poem-section" class="inline-flex items-center gap-2 romantic-card romantic-card-lift text-deepRose font-bold px-5 py-3 rounded-full text-sm sm:text-base">
+                    <span>My Poem 🖋️</span>
+                </a>
+                <a href="#charting-section" class="inline-flex items-center gap-2 romantic-card romantic-card-lift text-wineRose font-bold px-5 py-3 rounded-full text-sm sm:text-base">
+                    <span>Your Notes 💌</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Sweet Flip Cards About SATHU CHINNA -->
+        <section id="notes-cards-section" class="space-y-6">
+            <div class="text-center space-y-1.5">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-deepRose">Tap Any Card to Flip 📋</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-wineRose">
+                    Little Things About SATHU CHINNA
+                </h2>
+                <p class="text-sm sm:text-base text-wineRose/75 font-medium">
+                    Quiet moments and small details that stay on my mind, BANGARAMU.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front romantic-card romantic-card-lift">
+                            <span class="font-mono inline-block bg-blush/90 text-deepRose text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">Note #01</span>
+                            <span class="text-4xl mb-2">💓📱</span>
+                            <h3 class="font-serif text-xl font-bold text-wineRose">Instant Heart Lift</h3>
+                            <p class="text-xs text-wineRose/75 font-medium mt-1">Every time SATHU lights up my screen</p>
+                            <p class="font-mono text-[11px] text-deepRose font-bold mt-4 uppercase tracking-wider">Tap to flip →</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-blush/95 via-peachGlow/80 to-cream border-2 border-deepRose/30 shadow-md">
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider text-deepRose mb-1">Warmest Feeling</span>
+                            <p class="font-serif text-lg font-bold text-wineRose mb-1.5">My Favorite Notification</p>
+                            <p class="text-sm text-wineRose/90 font-medium leading-relaxed">
+                                No matter how tiring or heavy the day feels, hearing from you, KANDAAA, turns the whole mood warm and bright.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front romantic-card romantic-card-lift">
+                            <span class="font-mono inline-block bg-blush/90 text-deepRose text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">Note #02</span>
+                            <span class="text-4xl mb-2">☕🌸</span>
+                            <h3 class="font-serif text-xl font-bold text-wineRose">Soft Shelter on Busy Days</h3>
+                            <p class="text-xs text-wineRose/75 font-medium mt-1">When days get long and your mind needs a breather</p>
+                            <p class="font-mono text-[11px] text-deepRose font-bold mt-4 uppercase tracking-wider">Tap to flip →</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-blush/95 via-peachGlow/80 to-cream border-2 border-deepRose/30 shadow-md">
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider text-deepRose mb-1">Always By Your Side</span>
+                            <p class="font-serif text-lg font-bold text-wineRose mb-1.5">Zero Pressure Here</p>
+                            <p class="text-sm text-wineRose/90 font-medium leading-relaxed">
+                                You never have to pretend to be strong all the time with me, BANGARAMU. I'm right here listening, caring, and cheering you on.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front romantic-card romantic-card-lift">
+                            <span class="font-mono inline-block bg-blush/90 text-deepRose text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">Note #03</span>
+                            <span class="text-4xl mb-2">🥺✨</span>
+                            <h3 class="font-serif text-xl font-bold text-wineRose">Your Gentle Heart</h3>
+                            <p class="text-xs text-wineRose/75 font-medium mt-1">The sweetness you carry without even trying</p>
+                            <p class="font-mono text-[11px] text-deepRose font-bold mt-4 uppercase tracking-wider">Tap to flip →</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-blush/95 via-peachGlow/80 to-cream border-2 border-deepRose/30 shadow-md">
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider text-deepRose mb-1">Pure Sunshine</span>
+                            <p class="font-serif text-lg font-bold text-wineRose mb-1.5">Forever Admiring You</p>
+                            <p class="text-sm text-wineRose/90 font-medium leading-relaxed">
+                                Your kindness, your laugh, and the way you feel things deeply make you truly one of a kind, SATHU.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. INTERACTIVE ECG / HEARTBEAT COMPATIBILITY SCANNER
+             ========================================================= -->
+        <section id="heartbeat-section" class="romantic-card rounded-3xl p-5 sm:p-10 space-y-6">
+            <div class="text-center space-y-2">
+                <span class="font-mono inline-flex items-center gap-1.5 bg-blush/90 text-deepRose text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-deepRose animate-ping"></span>
+                    Live Heartbeat Scanner
+                </span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-wineRose">
+                    Heartbeat &amp; Match Scanner
+                </h2>
+                <p class="text-sm sm:text-base text-wineRose/75 font-medium">
+                    Check the rhythm between two names, KANDAAA—see what shows up on the monitor.
+                </p>
+            </div>
+
+            <!-- Live Heartbeat Canvas + Vitals Readout -->
+            <div class="bg-slate-950 rounded-2xl p-4 sm:p-6 border-2 border-deepRose/30 shadow-inner space-y-4">
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+                    <div class="bg-slate-900/90 rounded-xl p-2.5 border border-rose-500/30">
+                        <span class="font-mono block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-rose-300">Heartbeat</span>
+                        <span id="ecg-hr-readout" class="font-mono text-base sm:text-2xl font-bold text-rose-400">145 <small class="text-xs font-sans">bpm</small></span>
+                    </div>
+                    <div class="bg-slate-900/90 rounded-xl p-2.5 border border-teal-500/30">
+                        <span class="font-mono block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-teal-300">Mood</span>
+                        <span id="ecg-bp-readout" class="font-mono text-base sm:text-2xl font-bold text-teal-400">Warm <small class="text-xs font-sans">&amp; Steady</small></span>
+                    </div>
+                    <div class="bg-slate-900/90 rounded-xl p-2.5 border border-amber-500/30">
+                        <span class="font-mono block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-300">Spark</span>
+                        <span id="ecg-spo2-readout" class="font-mono text-base sm:text-2xl font-bold text-amber-300">100%</span>
+                    </div>
+                </div>
+
+                <div class="relative w-full h-24 sm:h-32 rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+                    <canvas id="ecg-canvas" class="w-full h-full block"></canvas>
+                    <span id="ecg-lead-label" class="font-mono absolute top-2 left-3 text-[10px] text-teal-400/85 uppercase tracking-widest">LIVE ECG TRACE • SOFT &amp; STEADY</span>
+                </div>
+            </div>
+
+            <!-- Name Inputs -->
+            <div class="max-w-xl mx-auto space-y-5 pt-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                    <div>
+                        <label for="name-one" class="font-mono block text-xs font-bold uppercase tracking-wider text-deepRose mb-1.5">First Name</label>
+                        <input type="text" id="name-one" value="Shishir" placeholder="Enter first name..." class="w-full px-4 py-3 rounded-2xl bg-cream/90 border-2 border-blush focus:border-deepRose focus:outline-none font-bold text-wineRose text-center transition-colors">
+                    </div>
+                    <div>
+                        <label for="name-two" class="font-mono block text-xs font-bold uppercase tracking-wider text-deepRose mb-1.5">Second Name</label>
+                        <input type="text" id="name-two" value="Sathwika" placeholder="Sathwika or Sathu..." class="w-full px-4 py-3 rounded-2xl bg-cream/90 border-2 border-blush focus:border-deepRose focus:outline-none font-bold text-wineRose text-center transition-colors">
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="button" onclick="runDiagnostic()" class="bg-gradient-to-r from-deepRose to-wineRose hover:opacity-95 text-white font-bold px-8 py-3.5 rounded-full shadow-md yes-warm-glow transition-all transform hover:scale-105 active:scale-95">
+                        Scan Match 🩺💘
+                    </button>
+                </div>
+
+                <!-- Match Output -->
+                <div id="meter-result" class="hidden bg-cream/95 rounded-2xl p-5 sm:p-6 border-2 border-blush text-center space-y-3 animate-fade-in">
+                    <div class="flex justify-between font-mono text-xs font-bold text-deepRose uppercase tracking-wider">
+                        <span>Scanner Output</span>
+                        <span id="meter-status">Scanning...</span>
+                    </div>
+
+                    <div class="w-full h-4 bg-blush rounded-full overflow-hidden p-0.5">
+                        <div id="meter-bar" class="h-full bg-gradient-to-r from-blush via-deepRose to-wineRose rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <div id="meter-icon-badge" class="hidden text-5xl pt-1"></div>
+
+                    <div id="meter-percent" class="font-serif text-3xl sm:text-5xl font-bold text-deepRose pt-1">
+                        0%
+                    </div>
+
+                    <p id="meter-verdict" class="text-sm sm:text-lg font-bold text-wineRose min-h-[1.75rem]">
+                        Checking compatibility...
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. PLAYFUL RUNNING "NO" BUTTON & "YES" CELEBRATION
+             ========================================================= -->
+        <section id="quick-question-section" class="romantic-card rounded-3xl p-5 sm:p-10 text-center relative overflow-hidden">
+            <div class="max-w-xl mx-auto space-y-4">
+                <div class="font-mono inline-flex items-center gap-2 bg-blush/90 text-deepRose text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                    <span>🌙 Cozy Evening Invitation</span>
+                    <span id="dodge-badge" class="hidden bg-deepRose text-white px-2 py-0.5 rounded-full text-[11px]">Attempts: 0</span>
+                </div>
+
+                <div id="qq-emoji" class="text-5xl">🥺☕🚗</div>
+
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-wineRose">
+                    Will you come on a warm coffee &amp; slow evening drive with me, SATHU CHINNA?
+                </h2>
+
+                <p id="qq-taunt" class="text-sm sm:text-lg font-bold text-deepRose min-h-[2rem]">
+                    (Be honest, BANGARAMU... 😌)
+                </p>
+
+                <!-- Dodge Arena -->
+                <div id="dodge-arena" class="relative w-full min-h-[320px] sm:min-h-[340px] bg-gradient-to-b from-cream/95 to-peachGlow/45 rounded-2xl border-2 border-dashed border-softRose overflow-hidden flex items-center justify-center p-4 select-none">
+
+                    <!-- Dialogue Bubble -->
+                    <div id="choice-dialogue-bubble" class="hidden absolute z-40 speech-bubble-pop pointer-events-none">
+                        <div class="relative bg-white border-2 border-deepRose text-wineRose font-bold text-sm sm:text-base px-4 py-2 rounded-2xl shadow-lg whitespace-nowrap">
+                            <span>now u hav no choice 😌💖</span>
+                            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white border-r-2 border-b-2 border-deepRose rotate-45"></div>
+                        </div>
+                    </div>
+
+                    <!-- Initial Side-by-Side Row -->
+                    <div id="buttons-initial-row" class="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
+                        <button id="yes-btn" type="button" onclick="celebrateYesAnswer()" class="relative z-30 bg-gradient-to-r from-deepRose to-wineRose text-white font-bold px-8 py-4 rounded-full shadow-lg yes-warm-glow transition-all duration-300 text-lg hover:scale-105 active:scale-95">
+                            Yes! 💖
+                        </button>
+
+                        <div id="no-runner-wrapper" class="relative z-20 inline-flex items-center justify-center">
+                            <div id="runner-sweat" class="hidden absolute -top-6 -right-3 text-lg sweat-anim pointer-events-none select-none">
+                                💦
+                            </div>
+
+                            <svg class="runner-limbs absolute -inset-x-5 -inset-y-5 w-[calc(100%+2.5rem)] h-[calc(100%+2.5rem)] overflow-visible" viewBox="0 0 140 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g class="arm-left" style="transform-box: fill-box; transform-origin: right center;">
+                                    <path d="M22 36 L6 24 L2 32" stroke="#6E1832" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="2" cy="32" r="3.5" fill="#FADADD" stroke="#6E1832" stroke-width="2"/>
+                                </g>
+                                <g class="arm-right" style="transform-box: fill-box; transform-origin: left center;">
+                                    <path d="M118 36 L134 46 L138 38" stroke="#6E1832" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="138" cy="38" r="3.5" fill="#FADADD" stroke="#6E1832" stroke-width="2"/>
+                                </g>
+                                <g class="leg-left" style="transform-box: fill-box; transform-origin: top center;">
+                                    <path d="M54 56 L46 72 L36 72" stroke="#6E1832" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="31" y="68" width="12" height="6" rx="3" fill="#D6456B"/>
+                                </g>
+                                <g class="leg-right" style="transform-box: fill-box; transform-origin: top center;">
+                                    <path d="M86 56 L94 72 L106 72" stroke="#6E1832" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="97" y="68" width="12" height="6" rx="3" fill="#D6456B"/>
+                                </g>
+                            </svg>
+
+                            <button id="no-btn" type="button" onmouseenter="handleNoHover(event)" onclick="handleNoClick(event)" ontouchstart="handleNoClick(event)" class="relative bg-white hover:bg-blush text-wineRose border-2 border-blush font-bold px-6 py-3 rounded-full shadow-sm transition-colors duration-200 text-sm whitespace-nowrap">
+                                No 🙈
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Celebration Banner -->
+                <div id="yes-celebration-banner" class="hidden bg-gradient-to-r from-blush/90 via-peachGlow/80 to-cream border-2 border-deepRose/40 rounded-2xl p-6 space-y-3 animate-fade-in">
+                    <div class="text-4xl">🎉💖☕🚗</div>
+                    <h3 class="font-serif text-2xl font-bold text-wineRose">
+                        It's a Date, KANDAAA!
+                    </h3>
+                    <p class="text-sm sm:text-base text-wineRose/85 font-medium">
+                        Soft playlist, warm cups of coffee, a peaceful drive, and Shishir smiling right beside you.
+                    </p>
+                    <button type="button" onclick="resetQuickQuestion()" class="font-mono text-xs font-bold text-deepRose hover:underline pt-1">
+                        Replay the chase ↻
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. ENDLESS COZY CAFE MATCH-3 GAME WITH RESTART
+             ========================================================= -->
+        <section id="cafe-game-section" class="romantic-card rounded-3xl p-5 sm:p-10 space-y-6">
+            <div class="text-center space-y-2">
+                <span class="font-mono inline-block bg-blush/90 text-deepRose text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                    🎮 Gentle Mind Breather
+                </span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-wineRose">
+                    Cozy Cafe Match-3 ☕🥐
+                </h2>
+                <p class="text-sm sm:text-base text-wineRose/75 font-medium max-w-lg mx-auto">
+                    Swap any two treats next to each other to match 3 or more, SATHU. Play at your own pace whenever you want a sweet little break.
+                </p>
+            </div>
+
+            <div class="max-w-md mx-auto bg-white/90 rounded-3xl p-4 sm:p-6 border-2 border-blush shadow-sm space-y-4">
+                <div class="flex items-center justify-between gap-2 bg-cream px-4 py-3 rounded-2xl border border-blush">
+                    <div class="text-left">
+                        <span class="font-mono block text-[10px] font-bold uppercase tracking-wider text-wineRose/65">Score</span>
+                        <span id="cafe-score" class="font-mono text-xl sm:text-2xl font-bold text-deepRose">0</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="font-mono block text-[10px] font-bold uppercase tracking-wider text-scrubTeal">Streak</span>
+                        <span id="cafe-combo" class="font-mono text-lg sm:text-xl font-bold text-scrubTeal">1x</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-mono block text-[10px] font-bold uppercase tracking-wider text-wineRose/65">Best</span>
+                        <span id="cafe-best" class="font-mono text-xl sm:text-2xl font-bold text-wineRose">0</span>
+                    </div>
+                </div>
+
+                <div id="cafe-grid" class="grid grid-cols-6 gap-1.5 sm:gap-2 bg-cream p-2.5 sm:p-3 rounded-2xl border-2 border-blush aspect-square select-none"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <p id="cafe-status" class="text-xs font-bold text-wineRose/75">
+                        Tap a treat, then tap one right next to it!
+                    </p>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="shuffleCafeBoard(true)" class="bg-blush hover:bg-softRose text-deepRose text-xs font-bold px-3.5 py-2 rounded-full transition-colors">
+                            🔀 Mix Up
+                        </button>
+                        <button type="button" onclick="restartCafeGame()" class="bg-deepRose hover:bg-wineRose text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-sm transition-colors">
+                            ↻ Restart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. SIX ORDERED CARE VOUCHERS (FRESH 3 PER VISIT + FIRESTORE)
+             ========================================================= -->
+        <section id="vouchers-section" class="space-y-7">
+            <div class="text-center space-y-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-deepRose">Fresh Every Visit • Up To 3 Coupons Per Visit</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-wineRose">
+                    Six Care Vouchers For BANGARAMU
+                </h2>
+                <p class="text-sm sm:text-base text-wineRose/80 font-medium max-w-2xl mx-auto">
+                    Every time you enter this website, you can choose up to <strong class="text-deepRose">3 coupons</strong> with no day-long lock across visits, SATHU CHINNA. Each selection resets fresh on a new visit and saves straight to my notes.
+                </p>
+
+                <div class="max-w-xl mx-auto romantic-card rounded-2xl px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                    <div class="flex items-center gap-2 text-wineRose">
+                        <span>🎟️ This Visit:</span>
+                        <span id="voucher-quota-readout" class="font-mono text-deepRose">0 / 3 chosen this visit • 3 left this visit</span>
+                    </div>
+                    <span id="voucher-visit-badge" class="font-mono text-[11px] bg-blush/85 text-deepRose px-3 py-1 rounded-full">New Visit • 3 Picks</span>
+                </div>
+            </div>
+
+            <div class="max-w-xl mx-auto romantic-card rounded-2xl p-4 space-y-1.5">
+                <label for="voucher-claim-note" class="block text-xs font-bold text-wineRose">
+                    Optional Sweet Note When Choosing (for KANDAAA to see)
+                </label>
+                <input type="text" id="voucher-claim-note" placeholder="e.g., Right after evening walk or whenever you're free tonight..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream/90 border border-blush focus:border-deepRose focus:outline-none text-xs sm:text-sm font-medium text-wineRose">
+            </div>
+
+            <div id="voucher-feedback-banner" class="hidden max-w-xl mx-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold text-center border animate-fade-in"></div>
+
+            <!-- Populated dynamically in order: 1. Cuddles, 2. Hanging out, 3. Date, 4. Unlimited calls, 5. Hugs, 6. Kisses -->
+            <div id="vouchers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- =========================================================
+             6. FOUR-STANZA POEM + JEE NON-AI HEARTFELT NOTE
+             ========================================================= -->
+        <section id="poem-section" class="romantic-card rounded-3xl p-6 sm:p-12 space-y-7">
+            <div class="text-center space-y-2 border-b border-blush pb-6">
+                <span class="font-mono inline-block bg-blush/90 text-deepRose text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                    🖋️ Written From My Heart • No AI, Just Me
+                </span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-wineRose">
+                    A Poem For SATHU CHINNA
+                </h2>
+                <p class="max-w-2xl mx-auto text-sm sm:text-base text-wineRose/85 font-medium leading-relaxed pt-1">
+                    I wrote every single line of this poem myself straight from the bottom of my heart during my JEE preparation days—without ChatGPT or any AI at all. Even when my days were heavy with prep and pressure, you were the real feeling behind every word I wrote, SATHU.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                <article class="bg-cream/90 rounded-2xl p-5 sm:p-6 border border-blush space-y-2">
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-deepRose">Stanza 01</span>
+                    <p class="font-serif text-base sm:text-lg text-wineRose leading-relaxed whitespace-pre-line">O darling! O sweetheart! O my love,
+It’s been three years we haven’t broken our Vow,
+All I wanted is to be Loyal, 
+And keep thou forever royal!!</p>
+                </article>
+
+                <article class="bg-cream/90 rounded-2xl p-5 sm:p-6 border border-blush space-y-2">
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-deepRose">Stanza 02</span>
+                    <p class="font-serif text-base sm:text-lg text-wineRose leading-relaxed whitespace-pre-line">I always kept you my first!
+I never wished for lust!
+Cuz you fulfill my thirst!
+The thirst of having someone by my side, during my emotional outburst!!</p>
+                </article>
+
+                <article class="bg-cream/90 rounded-2xl p-5 sm:p-6 border border-blush space-y-2">
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-deepRose">Stanza 03</span>
+                    <p class="font-serif text-base sm:text-lg text-wineRose leading-relaxed whitespace-pre-line">I agree that I did a mistake,
+	But I don’t want this relation to break.
+Cuz we both agree to the fact that I wanna live for you,
+And u wanna live for me!</p>
+                </article>
+
+                <article class="bg-cream/90 rounded-2xl p-5 sm:p-6 border border-blush space-y-2">
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-deepRose">Stanza 04</span>
+                    <p class="font-serif text-base sm:text-lg text-wineRose leading-relaxed whitespace-pre-line">All I want is to rest in your shade,
+O lord, I hope this feeling doesn’t fade,
+And when I am laid,
+I wish thou to hold the spade.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. SEVEN ROMANTIC CHARTING QUESTIONS (FIRESTORE)
+             ========================================================= -->
+        <section id="charting-section" class="romantic-card rounded-3xl p-5 sm:p-10 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-blush pb-5">
+                <div class="space-y-1.5">
+                    <div class="font-mono inline-flex items-center gap-2 bg-softTeal text-scrubTeal text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                        <span id="firebase-status-dot" class="w-2 h-2 rounded-full bg-scrubTeal animate-pulse"></span>
+                        <span id="firebase-status-text">Saved Online • Ready for BANGARAMU</span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-wineRose">
+                        Seven Little Prompts For SATHU
+                    </h2>
+                    <p class="text-sm text-wineRose/75 font-medium">
+                        Take your time, KANDAAA—when you hit send, your answers (plus this visit's selected coupons) go straight to my notes.
+                    </p>
+                </div>
+
+                <button id="toggle-edit-questions-btn" type="button" onclick="toggleQuestionsEditor()" class="self-start sm:self-center shrink-0 bg-blush hover:bg-softRose text-deepRose text-xs font-bold px-4 py-2.5 rounded-full transition-colors">
+                    ✏️ Edit Prompts
+                </button>
+            </div>
+
+            <form id="charting-form" onsubmit="handleChartSubmit(event)" class="space-y-5">
+                <div id="questions-container" class="space-y-4"></div>
+
+                <div id="chart-error-banner" class="hidden bg-rose-50 border-2 border-rose-300 text-rose-800 rounded-2xl p-4 text-xs sm:text-sm font-semibold"></div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button id="submit-chart-btn" type="submit" class="bg-gradient-to-r from-deepRose to-wineRose hover:opacity-95 text-white font-bold px-8 py-3.5 rounded-full shadow-md yes-warm-glow transition-all transform hover:scale-105 active:scale-95">
+                        Send My Answers 💌
+                    </button>
+                </div>
+            </form>
+
+            <div id="questions-editor" class="hidden space-y-5 bg-cream/90 p-5 sm:p-6 rounded-2xl border-2 border-dashed border-deepRose/40 animate-fade-in">
+                <div class="space-y-1">
+                    <h3 class="font-serif text-xl font-bold text-wineRose">Customize Prompts</h3>
+                    <p class="text-xs text-wineRose/75 font-medium">Edit any prompt below, add a new one, and save.</p>
+                </div>
+
+                <div id="editable-questions-list" class="space-y-3"></div>
+
+                <button type="button" onclick="addNewQuestionField()" class="bg-blush text-deepRose hover:bg-deepRose hover:text-white text-xs font-bold px-4 py-2 rounded-full transition-colors">
+                    + Add Another Prompt
+                </button>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="saveEditedQuestions()" class="bg-deepRose hover:bg-wineRose text-white text-xs font-bold px-6 py-2.5 rounded-full shadow-sm">
+                        Save Prompts ✓
+                    </button>
+                </div>
+            </div>
+
+            <div id="chart-submitted-box" class="hidden bg-gradient-to-br from-softTeal/40 via-white to-blush/60 rounded-2xl p-5 sm:p-6 border-2 border-scrubTeal/40 space-y-4 animate-fade-in">
+                <div class="flex items-center gap-2 text-scrubTeal font-bold">
+                    <span class="text-2xl">✅</span>
+                    <div>
+                        <h3 id="submit-result-title" class="font-serif text-xl sm:text-2xl text-wineRose">Sent Straight to My Notes!</h3>
+                        <p id="submit-result-subtitle" class="font-mono text-xs text-scrubTeal font-bold">Saved safely with this visit's selected coupons</p>
+                    </div>
+                </div>
+                <pre id="compiled-answers-preview" class="bg-white p-4 rounded-xl border border-blush text-xs sm:text-sm font-sans text-wineRose whitespace-pre-wrap leading-relaxed"></pre>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" onclick="copyAnswersToClipboard()" class="bg-deepRose hover:bg-wineRose text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-sm transition-all">
+                        Copy My Answers 💌
+                    </button>
+                    <a id="whatsapp-share-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-scrubTeal hover:bg-teal-700 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-sm transition-all">
+                        💬 Send on WhatsApp
+                    </a>
+                    <span id="copy-feedback-msg" class="text-xs font-bold text-scrubTeal hidden">Copied! 💖</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiet Closing Note -->
+        <section class="pb-6">
+            <div class="max-w-2xl mx-auto romantic-card rounded-3xl p-6 sm:p-10 relative">
+                <div class="flex items-center justify-between border-b border-blush pb-4 mb-5">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">💌</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-wineRose">A Quiet Note For SATHU</h2>
+                    </div>
+                    <button id="edit-letter-btn" type="button" onclick="toggleLetterEdit()" class="text-xs font-bold bg-blush hover:bg-softRose text-deepRose px-3.5 py-2 rounded-full transition-colors">
+                        ✏️ Edit Note
+                    </button>
+                </div>
+
+                <div id="letter-display" class="text-base sm:text-lg text-wineRose/90 font-medium leading-relaxed whitespace-pre-line">Hey SATHU CHINNA,
+
+Whenever the world gets loud or a little heavy, remember you always have a soft home right here with me. I adore the little things about you, BANGARAMU, and I love being the one who gets to listen, care, and stand right beside you.
+
+Always yours, KANDAAA ❤️</div>
+
+                <div id="letter-editor" class="hidden space-y-4">
+                    <textarea id="letter-textarea" rows="6" class="w-full p-4 rounded-2xl bg-cream border-2 border-blush focus:border-deepRose focus:outline-none text-base text-wineRose leading-relaxed"></textarea>
+                    <div class="flex justify-end gap-3">
+                        <button type="button" onclick="saveLetterEdit()" class="bg-deepRose hover:bg-wineRose text-white text-sm font-bold px-6 py-2.5 rounded-full shadow-sm transition-all">
+                            Save Note ✓
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center pb-24 px-4 space-y-2 text-xs text-wineRose/65 font-semibold">
+        <p>Made with ❤️ for SATHU • SATHU CHINNA • BANGARAMU • KANDAAA</p>
+        <button type="button" onclick="openVaultModal()" class="font-mono inline-flex items-center gap-1 text-[11px] text-wineRose/50 hover:text-deepRose transition-colors">
+            <span>🔒 Saved Notes &amp; Claims</span>
+        </button>
+    </footer>
+
+    <!-- =========================================================
+         8. BOTTOM-RIGHT MARKUP MODE TOOL (CLEAR + COPY SUMMARY)
+         ========================================================= -->
+    <div id="markup-canvas-layer" aria-hidden="true">
+        <div id="markup-draft-box"></div>
+        <div id="markup-boxes-container"></div>
+    </div>
+
+    <div id="markup-note-popover" class="hidden fixed z-[70] w-[calc(100vw-2rem)] max-w-sm bg-white border-2 border-deepRose/40 rounded-2xl p-4 shadow-2xl space-y-3 animate-fade-in">
+        <div class="flex items-center justify-between gap-2 border-b border-blush pb-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="markup-pop-badge" class="font-mono text-xs font-bold bg-deepRose text-white px-2.5 py-0.5 rounded-full shrink-0">#1</span>
+                <span id="markup-pop-section" class="font-mono text-[11px] font-bold text-scrubTeal truncate">Section</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="deleteSelectedMarkupBox()" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg transition-colors">
+                    🗑️ Delete
+                </button>
+                <button type="button" onclick="closeMarkupPopover()" class="text-xs font-bold text-wineRose/60 hover:text-deepRose px-1.5 py-1 rounded-lg">
+                    ✕
+                </button>
+            </div>
+        </div>
+
+        <div class="space-y-1">
+            <label for="markup-note-input" class="block text-xs font-bold text-wineRose">
+                What should I change here?
+            </label>
+            <textarea id="markup-note-input" rows="2" placeholder="Write your suggestion for this box..."
+                class="w-full px-3 py-2 rounded-xl bg-cream border border-blush focus:border-deepRose focus:outline-none text-xs sm:text-sm font-medium text-wineRose"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+            <span id="markup-pop-coords" class="font-mono text-[10px] text-wineRose/60"></span>
+            <button type="button" onclick="saveMarkupBoxNote()" class="bg-deepRose hover:bg-wineRose text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-sm transition-all">
+                Save Note ✓
+            </button>
+        </div>
+    </div>
+
+    <div id="markup-summary-panel" class="hidden fixed bottom-20 right-4 sm:right-6 z-[70] w-[calc(100vw-2rem)] max-w-md bg-white border-2 border-blush rounded-3xl p-5 shadow-2xl space-y-4 max-h-[70vh] overflow-y-auto animate-fade-in">
+        <div class="flex items-center justify-between border-b border-blush pb-2.5">
+            <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-scrubTeal">Preview Notes</span>
+                <h3 class="font-serif text-xl font-bold text-wineRose">Change List (<span id="markup-summary-count">0</span>)</h3>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="clearAllMarkupBoxes()" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-full transition-colors">
+                    Clear
+                </button>
+                <button type="button" onclick="toggleMarkupSummaryPanel(false)" class="text-wineRose/60 hover:text-deepRose font-bold px-2 py-1">
+                    ✕
+                </button>
+            </div>
+        </div>
+
+        <div id="markup-summary-items" class="space-y-2.5 text-xs">
+            <p class="text-wineRose/65 italic bg-cream p-3 rounded-2xl border border-blush">
+                Turn on Markup Mode and drag a box over any spot you want to change.
+            </p>
+        </div>
+
+        <div class="space-y-2 pt-1">
+            <pre id="markup-compiled-text" class="bg-cream p-3 rounded-2xl border border-blush font-mono text-[11px] text-wineRose whitespace-pre-wrap max-h-40 overflow-y-auto"></pre>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="copyMarkupSummary()" class="flex-1 bg-deepRose hover:bg-wineRose text-white text-xs font-bold py-2.5 px-4 rounded-full shadow-sm transition-all">
+                    📋 Copy Summary
+                </button>
+                <button type="button" onclick="clearAllMarkupBoxes()" class="bg-blush hover:bg-softRose text-deepRose text-xs font-bold py-2.5 px-3.5 rounded-full transition-colors">
+                    🧹 Clear
+                </button>
+                <span id="markup-copy-status" class="hidden text-xs font-bold text-scrubTeal whitespace-nowrap">Copied!</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="markup-floating-bar" class="fixed bottom-4 right-4 sm:right-6 z-[70] flex items-center gap-2">
+        <button id="markup-summary-btn" type="button" onclick="toggleMarkupSummaryPanel()" class="hidden items-center gap-1.5 bg-white hover:bg-blush text-wineRose border-2 border-deepRose/30 font-bold text-xs px-3.5 py-2.5 rounded-full shadow-lg transition-all">
+            <span>📝 Summary</span>
+            <span id="markup-pill-badge" class="font-mono bg-deepRose text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+
+        <button id="markup-toggle-btn" type="button" onclick="toggleMarkupMode()" class="inline-flex items-center gap-2 bg-wineRose hover:bg-deepRose text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl border border-white/20 transition-all transform hover:scale-105 active:scale-95">
+            <span id="markup-toggle-icon">🖍️</span>
+            <span id="markup-toggle-label">Markup Mode: OFF</span>
+        </button>
+    </div>
+
+    <!-- Saved Notes & Voucher Claims Modal -->
+    <div id="vault-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-blush shadow-2xl space-y-5 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-blush pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🔒</span>
+                    <h3 class="font-serif text-xl font-bold text-wineRose">Saved Notes &amp; Voucher Claims</h3>
+                </div>
+                <button type="button" onclick="closeVaultModal()" class="text-wineRose/60 hover:text-deepRose font-bold text-lg px-2">✕</button>
+            </div>
+
+            <div class="bg-softTeal/50 border border-scrubTeal/30 rounded-2xl p-4 text-xs text-wineRose space-y-2">
+                <p class="font-bold text-scrubTeal">☁️ Firebase Project: <code class="font-mono bg-white px-1.5 py-0.5 rounded">just-a-small-project-cff6c</code></p>
+                <p>Status: <span id="vault-fb-status" class="font-mono font-bold text-scrubTeal">Ready</span></p>
+                <p>Collections: <code class="font-mono bg-white px-1.5 py-0.5 rounded font-bold">sathwika_voucher_claims</code> &amp; <code class="font-mono bg-white px-1.5 py-0.5 rounded font-bold">sathwika_responses</code></p>
+                <a href="https://console.firebase.google.com/project/just-a-small-project-cff6c/firestore" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 bg-scrubTeal hover:bg-teal-700 text-white font-bold px-4 py-2 rounded-full transition-colors">
+                    Open Firestore Console ↗
+                </a>
+            </div>
+
+            <div class="space-y-2">
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-wineRose/70">Selected Coupons This Visit</h4>
+                <div id="vault-vouchers-list" class="space-y-2 text-xs"></div>
+            </div>
+
+            <div class="space-y-2">
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-wineRose/70">Saved Answers on This Browser</h4>
+                <div id="vault-local-list" class="space-y-3 text-xs"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         RESILIENT APPLICATION SCRIPT & SAFE FIRESTORE WRAPPER
+         ========================================================= -->
+    <script>
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyD46YbEBV91EboHffdCCX2dlTod618BnmA",
+            authDomain: "just-a-small-project-cff6c.firebaseapp.com",
+            projectId: "just-a-small-project-cff6c",
+            storageBucket: "just-a-small-project-cff6c.firebasestorage.app",
+            messagingSenderId: "648815509238",
+            appId: "1:648815509238:web:5fd5da996903bb48a6b6d7",
+            measurementId: "G-XZQD326JWY"
+        };
+
+        let db = null;
+
+        /**
+         * Safely initializes Firebase Firestore when SDK scripts are available.
+         * Never throws or stalls page rendering if offline or blocked.
+         */
+        function tryInitFirestore() {
+            if (db) return db;
+            try {
+                if (typeof firebase !== 'undefined' && typeof firebase.firestore === 'function') {
+                    if (!firebase.apps.length) {
+                        firebase.initializeApp(FIREBASE_CONFIG);
+                    }
+                    db = firebase.firestore();
+                    const statusEl = document.getElementById('firebase-status-text');
+                    if (statusEl) statusEl.innerText = 'Saved Online • Ready for BANGARAMU';
+                }
+            } catch (err) {
+                console.warn('Firestore init fallback:', err);
+            }
+            return db;
+        }
+
+        function safeStorageGet(key, fallback = null) {
+            try {
+                const val = localStorage.getItem(key);
+                return val !== null ? val : fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function safeStorageSet(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (err) {
+                // Ignore storage quota / sandbox restrictions
+            }
+        }
+
+        function triggerConfettiBurst() {
+            try {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 75,
+                        spread: 76,
+                        origin: { y: 0.65 },
+                        colors: ['#D6456B', '#0D9488', '#FADADD', '#FFE6D4', '#FDE68A']
+                    });
+                }
+            } catch (err) {
+                // Ignore confetti errors
+            }
+        }
+
+        let ecgMode = 'normal';
+
+        /* FLOATING HEARTS & SPARKLES */
+        function initFloatingHearts() {
+            try {
+                const container = document.getElementById('hearts-bg');
+                if (!container) return;
+                container.innerHTML = '';
+
+                const symbols = ['❤️', '💕', '💖', '🌸', '✨', '🤍'];
+                for (let i = 0; i < 14; i++) {
+                    const heart = document.createElement('span');
+                    heart.className = 'floating-heart';
+                    heart.innerText = symbols[i % symbols.length];
+                    heart.style.left = `${Math.random() * 92}%`;
+                    heart.style.fontSize = `${14 + Math.random() * 12}px`;
+                    heart.style.animationDuration = `${13 + Math.random() * 12}s`;
+                    heart.style.animationDelay = `${Math.random() * 10}s`;
+                    container.appendChild(heart);
+                }
+
+                for (let j = 0; j < 8; j++) {
+                    const orb = document.createElement('span');
+                    orb.className = 'soft-light-orb';
+                    const size = 18 + Math.random() * 30;
+                    orb.style.width = `${size}px`;
+                    orb.style.height = `${size}px`;
+                    orb.style.left = `${Math.random() * 90}%`;
+                    orb.style.top = `${Math.random() * 90}%`;
+                    orb.style.animationDuration = `${4 + Math.random() * 4}s`;
+                    orb.style.animationDelay = `${Math.random() * 4}s`;
+                    container.appendChild(orb);
+                }
+            } catch (err) {
+                console.warn('Ambient particles error:', err);
+            }
+        }
+
+        /* LIVE ECG / HEARTBEAT CANVAS */
+        function initECGCanvas() {
+            try {
+                const canvas = document.getElementById('ecg-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                function resizeCanvas() {
+                    const rect = canvas.parentElement.getBoundingClientRect();
+                    canvas.width = Math.max(rect.width || 300, 120);
+                    canvas.height = Math.max(rect.height || 100, 60);
+                }
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+
+                let x = 0;
+                let lastY = canvas.height / 2;
+
+                function getECGOffset(phase) {
+                    if (ecgMode === 'rival') return Math.sin(phase * Math.PI * 16) * 1.2;
+                    if (ecgMode === 'mismatch') {
+                        if (phase >= 0.45 && phase < 0.52) return -14;
+                        return Math.sin(phase * Math.PI * 4) * 3;
+                    }
+                    const boost = ecgMode === 'gods' ? 1.22 : 1;
+                    if (phase < 0.12) return -Math.sin((phase / 0.12) * Math.PI) * 8 * boost;
+                    if (phase >= 0.18 && phase < 0.22) return 10 * boost;
+                    if (phase >= 0.22 && phase < 0.28) return -42 * boost;
+                    if (phase >= 0.28 && phase < 0.33) return 16 * boost;
+                    if (phase >= 0.42 && phase < 0.58) return -Math.sin(((phase - 0.42) / 0.16) * Math.PI) * 13 * boost;
+                    return 0;
+                }
+
+                function drawStep() {
+                    const w = canvas.width;
+                    const h = canvas.height;
+                    const midY = h * 0.56;
+
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.05)';
+                    ctx.fillRect(0, 0, w, h);
+
+                    const speed = ecgMode === 'gods' ? 3.4 : 2.5;
+                    const nextX = x + speed;
+                    const cycleLength = ecgMode === 'gods' ? 105 : 135;
+                    const phase = (nextX % cycleLength) / cycleLength;
+                    const nextY = midY + getECGOffset(phase);
+
+                    let strokeColor = '#2DD4BF';
+                    let glowColor = '#14B8A6';
+                    if (ecgMode === 'rival') {
+                        strokeColor = '#F43F5E';
+                        glowColor = '#E11D48';
+                    } else if (ecgMode === 'gods') {
+                        strokeColor = '#FBBF24';
+                        glowColor = '#F59E0B';
+                    } else if (ecgMode === 'mismatch') {
+                        strokeColor = '#94A3B8';
+                        glowColor = '#64748B';
+                    }
+
+                    ctx.beginPath();
+                    ctx.moveTo(x, lastY);
+                    ctx.lineTo(nextX, nextY);
+                    ctx.strokeStyle = strokeColor;
+                    ctx.lineWidth = 2.5;
+                    ctx.shadowColor = glowColor;
+                    ctx.shadowBlur = 8;
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+
+                    x = nextX;
+                    lastY = nextY;
+
+                    if (x >= w) {
+                        x = 0;
+                        lastY = midY;
+                    }
+
+                    requestAnimationFrame(drawStep);
+                }
+
+                requestAnimationFrame(drawStep);
+            } catch (err) {
+                console.warn('ECG canvas fallback:', err);
+            }
+        }
+
+        /* HEARTBEAT COMPATIBILITY SCANNER */
+        let meterInterval = null;
+        function runDiagnostic() {
+            const raw1 = (document.getElementById('name-one')?.value || '').trim();
+            const raw2 = (document.getElementById('name-two')?.value || '').trim();
+            const n1 = raw1.toLowerCase();
+            const n2 = raw2.toLowerCase();
+
+            const display1 = raw1 || 'First Person';
+            const display2 = raw2 || 'Second Person';
+
+            const resultBox = document.getElementById('meter-result');
+            const bar = document.getElementById('meter-bar');
+            const percentText = document.getElementById('meter-percent');
+            const statusText = document.getElementById('meter-status');
+            const verdictText = document.getElementById('meter-verdict');
+            const iconBadge = document.getElementById('meter-icon-badge');
+
+            const hrEl = document.getElementById('ecg-hr-readout');
+            const bpEl = document.getElementById('ecg-bp-readout');
+            const spo2El = document.getElementById('ecg-spo2-readout');
+            const leadLabel = document.getElementById('ecg-lead-label');
+
+            resultBox.classList.remove('hidden', 'gods-match-card', 'border-amber-400', 'border-rose-500', 'bg-amber-50/40', 'bg-rose-50/70');
+            resultBox.classList.add('bg-cream', 'border-blush');
+            iconBadge.classList.add('hidden');
+            iconBadge.innerHTML = '';
+
+            if (meterInterval) clearInterval(meterInterval);
+
+            const isRival = (name) =>
+                name === 'chay' ||
+                name === 'chaitanya' ||
+                name.includes('chaitanya') ||
+                /\bchay\b/.test(name);
+
+            if (isRival(n1) || isRival(n2)) {
+                ecgMode = 'rival';
+                hrEl.innerHTML = `0 <small class="text-xs font-sans">bpm</small>`;
+                bpEl.innerHTML = `NOPE <small class="text-xs font-sans">Denied</small>`;
+                spo2El.innerText = `0%`;
+                leadLabel.innerText = '🚨 RIVAL ALERT • HANDS OFF SATHU';
+                leadLabel.className = 'font-mono absolute top-2 left-3 text-[10px] text-rose-400 uppercase tracking-widest';
+
+                resultBox.classList.remove('bg-cream', 'border-blush');
+                resultBox.classList.add('bg-rose-50/70', 'border-rose-500');
+                bar.className = 'h-full bg-rose-600 rounded-full transition-all duration-300';
+                bar.style.width = '0%';
+                statusText.innerText = '🚨 RIVAL ALERT • NO ENTRY';
+                statusText.className = 'text-rose-600 font-extrabold';
+
+                iconBadge.classList.remove('hidden');
+                iconBadge.innerHTML = `<span class="evil-smirk-anim">😏😈</span>`;
+
+                percentText.className = 'font-serif text-3xl sm:text-4xl font-bold text-rose-600 pt-1';
+                percentText.innerText = '0% • RIVAL ALERT';
+                verdictText.innerText = 'Rival Alert! Nice try—SATHU CHINNA belongs with KANDAAA 😏😈';
+                return;
+            }
+
+            const isShishir = (name) => name === 'shishir' || name.includes('shishir');
+            const isSathwika = (name) =>
+                name === 'sathwika' ||
+                name === 'sathu' ||
+                name.includes('sathwika') ||
+                name.includes('sathu');
+
+            const isGodsMatch =
+                (isShishir(n1) && isSathwika(n2)) ||
+                (isSathwika(n1) && isShishir(n2));
+
+            let current = 0;
+            bar.style.width = '0%';
+            statusText.className = 'text-deepRose';
+            statusText.innerText = `Scanning ${display1} + ${display2}...`;
+            verdictText.innerText = 'Reading rhythm...';
+            ecgMode = 'gods';
+
+            if (isGodsMatch) {
+                bar.className = 'h-full bg-gradient-to-r from-amber-400 via-deepRose to-wineRose rounded-full transition-all duration-300';
+                percentText.className = 'font-serif text-3xl sm:text-5xl font-bold text-deepRose pt-1';
+
+                meterInterval = setInterval(() => {
+                    if (current < 100) {
+                        current += 10;
+                        bar.style.width = `${current}%`;
+                        percentText.innerText = `${current}%`;
+                    } else if (current < 1000) {
+                        current += 90;
+                        if (current > 1000) current = 1000;
+                        bar.style.width = '100%';
+                        percentText.innerText = `${current}%`;
+                        statusText.innerText = '✨ BEYOND THE CHARTS!';
+                    } else {
+                        clearInterval(meterInterval);
+                        ecgMode = 'gods';
+                        hrEl.innerHTML = `165 <small class="text-xs font-sans">bpm</small>`;
+                        bpEl.innerHTML = `PURE <small class="text-xs font-sans">Harmony</small>`;
+                        spo2El.innerText = `100%`;
+                        leadLabel.innerText = "✨ LIVE ECG • GOD'S MATCH";
+                        leadLabel.className = 'font-mono absolute top-2 left-3 text-[10px] text-amber-300 uppercase tracking-widest';
+
+                        resultBox.classList.remove('bg-cream', 'border-blush');
+                        resultBox.classList.add('bg-amber-50/40', 'border-amber-400', 'gods-match-card');
+
+                        iconBadge.classList.remove('hidden');
+                        iconBadge.innerHTML = '👑💖✨';
+
+                        statusText.className = 'text-amber-600 font-extrabold';
+                        statusText.innerText = "✅ VERIFIED: GOD'S MATCH";
+                        percentText.innerText = "1000% — GOD'S MATCH ✨💖";
+                        verdictText.innerText = `${display1} & ${display2}: God's Match — Written in the stars, BANGARAMU! 💘`;
+                        triggerConfettiBurst();
+                    }
+                }, 45);
+            } else {
+                const lowScore = Math.floor(Math.random() * 14) + 3;
+                bar.className = 'h-full bg-slate-400 rounded-full transition-all duration-300';
+                percentText.className = 'font-serif text-3xl sm:text-4xl font-bold text-slate-600 pt-1';
+
+                meterInterval = setInterval(() => {
+                    if (current < lowScore) {
+                        current += 2;
+                        if (current > lowScore) current = lowScore;
+                        bar.style.width = `${current}%`;
+                        percentText.innerText = `${current}%`;
+                    } else {
+                        clearInterval(meterInterval);
+                        ecgMode = 'mismatch';
+                        hrEl.innerHTML = `58 <small class="text-xs font-sans">bpm</small>`;
+                        bpEl.innerHTML = `FLAT <small class="text-xs font-sans">No Spark</small>`;
+                        spo2El.innerText = `82%`;
+                        leadLabel.innerText = '⚠️ LIVE ECG • NOT MATCHED';
+                        leadLabel.className = 'font-mono absolute top-2 left-3 text-[10px] text-slate-400 uppercase tracking-widest';
+
+                        iconBadge.classList.remove('hidden');
+                        iconBadge.innerHTML = '❌💔';
+
+                        statusText.className = 'text-slate-600 font-extrabold';
+                        statusText.innerText = '❌ RESULT: NOT A MATCH';
+                        percentText.innerText = `${lowScore}% — NOT A MATCH ❌`;
+                        verdictText.innerText = 'NOT A MATCH ❌ (This scanner belongs to Shishir & Sathwika)';
+                    }
+                }, 45);
+            }
+        }
+
+        /* RUNNING "NO" BUTTON & "YES" CELEBRATION */
+        let noAttempts = 0;
+        let sprintStopTimer = null;
+        let dustIntervalTimer = null;
+        let lastDodgeTime = 0;
+
+        function spawnDustTrail(arena, x, y, count = 3) {
+            const dustIcons = ['💨', '☁️', '✨'];
+            for (let i = 0; i < count; i++) {
+                const puff = document.createElement('span');
+                puff.className = 'dust-particle text-base sm:text-lg';
+                puff.innerText = dustIcons[i % dustIcons.length];
+                puff.style.left = `${x + (Math.random() * 22 - 11)}px`;
+                puff.style.top = `${y + (Math.random() * 14 - 4)}px`;
+                puff.style.setProperty('--dx', `${(Math.random() * 42 - 21)}px`);
+                puff.style.setProperty('--dy', `${-10 - Math.random() * 20}px`);
+                arena.appendChild(puff);
+                setTimeout(() => puff.remove(), 620);
+            }
+        }
+
+        function handleNoHover(e) {
+            if (Date.now() - lastDodgeTime < 350) return;
+            handleNoClick(e);
+        }
+
+        function handleNoClick(e) {
+            if (e) e.preventDefault();
+            if (Date.now() - lastDodgeTime < 220) return;
+            lastDodgeTime = Date.now();
+
+            const arena = document.getElementById('dodge-arena');
+            const runnerWrapper = document.getElementById('no-runner-wrapper');
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+            const tauntEl = document.getElementById('qq-taunt');
+            const emojiEl = document.getElementById('qq-emoji');
+            const badgeEl = document.getElementById('dodge-badge');
+            const sweatEl = document.getElementById('runner-sweat');
+            const dialogueBubble = document.getElementById('choice-dialogue-bubble');
+
+            if (noAttempts >= 6) {
+                dialogueBubble.classList.remove('speech-bubble-pop');
+                void dialogueBubble.offsetWidth;
+                dialogueBubble.classList.add('speech-bubble-pop');
+                return;
+            }
+
+            noAttempts++;
+            badgeEl.classList.remove('hidden');
+            badgeEl.innerText = `Attempts: ${noAttempts}`;
+
+            const arenaWidth = arena.clientWidth;
+            const arenaHeight = arena.clientHeight;
+            const runnerWidth = runnerWrapper.offsetWidth || 100;
+            const runnerHeight = runnerWrapper.offsetHeight || 52;
+            const padX = 24;
+            const padY = 28;
+
+            const currentLeft = runnerWrapper.offsetLeft;
+            const currentTop = runnerWrapper.offsetTop;
+
+            runnerWrapper.classList.add('has-limbs');
+
+            const yesScale = Math.min(1 + noAttempts * 0.06, 1.3);
+            yesBtn.style.transform = `scale(${yesScale})`;
+            if (noAttempts >= 2) {
+                yesBtn.classList.add('yes-warm-glow');
+            }
+
+            let targetLeft = 0;
+            let targetTop = 0;
+
+            if (noAttempts === 6) {
+                const yesCenterX = yesBtn.offsetLeft + (yesBtn.offsetWidth / 2);
+                const yesCenterY = yesBtn.offsetTop + (yesBtn.offsetHeight / 2);
+                targetLeft = Math.round(yesCenterX - (runnerWidth / 2));
+                targetTop = Math.round(yesCenterY - (runnerHeight / 2));
+                runnerWrapper.style.zIndex = '10';
+                yesBtn.style.zIndex = '30';
+            } else {
+                const maxLeft = Math.max(arenaWidth - runnerWidth - padX, padX);
+                const maxTop = Math.max(arenaHeight - runnerHeight - padY, padY);
+                do {
+                    targetLeft = Math.floor(padX + Math.random() * (maxLeft - padX));
+                    targetTop = Math.floor(padY + Math.random() * (maxTop - padY));
+                } while (
+                    Math.hypot(targetLeft - currentLeft, targetTop - currentTop) < 70 &&
+                    maxLeft > 110
+                );
+            }
+
+            const runningRight = targetLeft >= currentLeft;
+            noBtn.style.setProperty('--lean-dir', runningRight ? '-11deg' : '11deg');
+
+            if (runnerWrapper.style.position !== 'absolute') {
+                runnerWrapper.style.left = `${currentLeft}px`;
+                runnerWrapper.style.top = `${currentTop}px`;
+                runnerWrapper.style.position = 'absolute';
+                void runnerWrapper.offsetWidth;
+            }
+
+            runnerWrapper.style.left = `${targetLeft}px`;
+            runnerWrapper.style.top = `${targetTop}px`;
+
+            clearInterval(dustIntervalTimer);
+            spawnDustTrail(arena, currentLeft + 15, currentTop + 28, 3);
+            let trailStep = 1;
+            dustIntervalTimer = setInterval(() => {
+                const progress = trailStep / 4;
+                const trailX = currentLeft + (targetLeft - currentLeft) * progress + 12;
+                const trailY = currentTop + (targetTop - currentTop) * progress + 26;
+                spawnDustTrail(arena, trailX, trailY, 2);
+                trailStep++;
+                if (trailStep > 3) clearInterval(dustIntervalTimer);
+            }, 140);
+
+            runnerWrapper.classList.remove('is-panting');
+            runnerWrapper.classList.add('is-sprinting');
+
+            clearTimeout(sprintStopTimer);
+            sprintStopTimer = setTimeout(() => {
+                runnerWrapper.classList.remove('is-sprinting');
+                runnerWrapper.classList.add('is-panting');
+
+                if (noAttempts === 6) {
+                    runnerWrapper.classList.remove('has-limbs', 'is-panting');
+                    noBtn.style.setProperty('--lean-dir', '0deg');
+
+                    const bubbleTop = Math.max(yesBtn.offsetTop - 54, 12);
+                    const bubbleLeft = Math.max(
+                        Math.min(yesBtn.offsetLeft + (yesBtn.offsetWidth / 2) - 105, arenaWidth - 220),
+                        10
+                    );
+                    dialogueBubble.style.top = `${bubbleTop}px`;
+                    dialogueBubble.style.left = `${bubbleLeft}px`;
+                    dialogueBubble.classList.remove('hidden');
+                }
+            }, 580);
+
+            switch (noAttempts) {
+                case 1:
+                    emojiEl.innerText = '🏃‍♂️💨';
+                    tauntEl.innerText = 'Almost caught it, SATHU CHINNA—try again! 🏃‍♂️💨';
+                    noBtn.innerText = 'Nope! 🏃‍♂️';
+                    break;
+                case 2:
+                    emojiEl.innerText = '👟😜';
+                    tauntEl.innerText = 'Too quick for you, BANGARAMU! 👟😜';
+                    noBtn.innerText = 'Too fast! 💨';
+                    break;
+                case 3:
+                    emojiEl.innerText = '😜💖';
+                    runnerWrapper.style.transform = 'scale(0.92)';
+                    tauntEl.innerText = 'Zooming right past you, KANDAAA! ⚡👟';
+                    noBtn.innerText = 'Can’t catch me!';
+                    break;
+                case 4:
+                    emojiEl.innerText = '💦😰';
+                    sweatEl.classList.remove('hidden');
+                    runnerWrapper.style.transform = 'scale(0.88)';
+                    tauntEl.innerText = 'Need a quick breather, SATHU!! 💦';
+                    noBtn.innerText = '*panting* No! 💦';
+                    break;
+                case 5:
+                    emojiEl.innerText = '👀💓';
+                    runnerWrapper.style.transform = 'scale(0.84)';
+                    tauntEl.innerText = 'Where should I slip off to next?! 👀';
+                    noBtn.innerText = 'Hiding... 👀';
+                    break;
+                case 6:
+                    emojiEl.innerText = '🙈❤️';
+                    sweatEl.classList.add('hidden');
+                    runnerWrapper.style.transform = 'scale(0.75)';
+                    tauntEl.innerText = 'Tucked right behind Yes! 💖';
+                    noBtn.innerText = 'No';
+                    break;
+            }
+        }
+
+        function celebrateYesAnswer() {
+            triggerConfettiBurst();
+            document.getElementById('yes-celebration-banner').classList.remove('hidden');
+        }
+
+        function resetQuickQuestion() {
+            noAttempts = 0;
+            clearTimeout(sprintStopTimer);
+            clearInterval(dustIntervalTimer);
+
+            const runnerWrapper = document.getElementById('no-runner-wrapper');
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+            const sweatEl = document.getElementById('runner-sweat');
+            const dialogueBubble = document.getElementById('choice-dialogue-bubble');
+            const badgeEl = document.getElementById('dodge-badge');
+
+            runnerWrapper.style.position = 'relative';
+            runnerWrapper.style.left = 'auto';
+            runnerWrapper.style.top = 'auto';
+            runnerWrapper.style.zIndex = '20';
+            runnerWrapper.style.transform = 'scale(1)';
+            runnerWrapper.classList.remove('has-limbs', 'is-sprinting', 'is-panting');
+
+            noBtn.style.setProperty('--lean-dir', '0deg');
+            noBtn.innerText = 'No 🙈';
+
+            yesBtn.style.transform = 'scale(1)';
+            yesBtn.style.zIndex = '30';
+            yesBtn.classList.remove('yes-warm-glow');
+
+            sweatEl.classList.add('hidden');
+            dialogueBubble.classList.add('hidden');
+            badgeEl.classList.add('hidden');
+            document.getElementById('yes-celebration-banner').classList.add('hidden');
+
+            document.getElementById('qq-emoji').innerText = '🥺☕🚗';
+            document.getElementById('qq-taunt').innerText = '(Be honest, BANGARAMU... 😌)';
+        }
+
+        /* ENDLESS COZY CAFE MATCH-3 GAME */
+        const CAFE_SIZE = 6;
+        const CAFE_ITEMS = ['🥐', '☕', '🧁', '🌸', '✨', '🍫'];
+        let cafeBoard = [];
+        let selectedTile = null;
+        let cafeScore = 0;
+        let cafeBest = parseInt(safeStorageGet('cozyCafeBest', '0'), 10) || 0;
+        let isProcessingBoard = false;
+
+        function initCafeGame() {
+            document.getElementById('cafe-score').innerText = cafeScore;
+            document.getElementById('cafe-combo').innerText = '1x';
+            document.getElementById('cafe-best').innerText = cafeBest;
+            buildValidCafeBoard();
+            renderCafeBoard();
+        }
+
+        function restartCafeGame() {
+            if (isProcessingBoard) return;
+            cafeScore = 0;
+            selectedTile = null;
+            document.getElementById('cafe-score').innerText = '0';
+            document.getElementById('cafe-combo').innerText = '1x';
+            document.getElementById('cafe-status').innerText = 'Fresh game started for SATHU! ✨';
+            buildValidCafeBoard();
+            renderCafeBoard();
+        }
+
+        function buildValidCafeBoard() {
+            cafeBoard = Array.from({ length: CAFE_SIZE }, () => Array(CAFE_SIZE).fill(''));
+            for (let r = 0; r < CAFE_SIZE; r++) {
+                for (let c = 0; c < CAFE_SIZE; c++) {
+                    let choices = [...CAFE_ITEMS];
+                    if (c >= 2 && cafeBoard[r][c - 1] === cafeBoard[r][c - 2]) {
+                        choices = choices.filter(x => x !== cafeBoard[r][c - 1]);
+                    }
+                    if (r >= 2 && cafeBoard[r - 1][c] === cafeBoard[r - 2][c]) {
+                        choices = choices.filter(x => x !== cafeBoard[r - 1][c]);
+                    }
+                    cafeBoard[r][c] = choices[Math.floor(Math.random() * choices.length)];
+                }
+            }
+            if (!hasPossibleMoves()) {
+                buildValidCafeBoard();
+            }
+        }
+
+        function renderCafeBoard() {
+            const grid = document.getElementById('cafe-grid');
+            grid.innerHTML = '';
+            for (let r = 0; r < CAFE_SIZE; r++) {
+                for (let c = 0; c < CAFE_SIZE; c++) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const isSelected = selectedTile && selectedTile.r === r && selectedTile.c === c;
+                    btn.className = `flex items-center justify-center text-xl sm:text-3xl rounded-xl transition-all duration-150 ${
+                        isSelected
+                            ? 'bg-blush border-2 border-deepRose scale-105 shadow-md'
+                            : 'bg-white hover:bg-blush/50 border border-blush shadow-xs'
+                    }`;
+                    btn.innerText = cafeBoard[r][c];
+                    btn.onclick = () => handleTileTap(r, c);
+                    grid.appendChild(btn);
+                }
+            }
+        }
+
+        function handleTileTap(r, c) {
+            if (isProcessingBoard) return;
+            if (!selectedTile) {
+                selectedTile = { r, c };
+                renderCafeBoard();
+                return;
+            }
+            if (selectedTile.r === r && selectedTile.c === c) {
+                selectedTile = null;
+                renderCafeBoard();
+                return;
+            }
+            const isAdjacent = Math.abs(selectedTile.r - r) + Math.abs(selectedTile.c - c) === 1;
+            if (!isAdjacent) {
+                selectedTile = { r, c };
+                renderCafeBoard();
+                return;
+            }
+            const r1 = selectedTile.r;
+            const c1 = selectedTile.c;
+            selectedTile = null;
+            swapTiles(r1, c1, r, c);
+        }
+
+        async function swapTiles(r1, c1, r2, c2) {
+            isProcessingBoard = true;
+            const temp = cafeBoard[r1][c1];
+            cafeBoard[r1][c1] = cafeBoard[r2][c2];
+            cafeBoard[r2][c2] = temp;
+            renderCafeBoard();
+
+            await sleep(170);
+            const matches = findAllMatches();
+            if (matches.length === 0) {
+                cafeBoard[r2][c2] = cafeBoard[r1][c1];
+                cafeBoard[r1][c1] = temp;
+                document.getElementById('cafe-status').innerText = 'No 3 in a row there—try another swap ✨';
+                renderCafeBoard();
+                isProcessingBoard = false;
+                return;
+            }
+
+            let combo = 1;
+            let currentMatches = matches;
+
+            while (currentMatches.length > 0) {
+                document.getElementById('cafe-combo').innerText = `${combo}x`;
+                const points = currentMatches.length * 15 * combo;
+                cafeScore += points;
+                document.getElementById('cafe-score').innerText = cafeScore;
+                if (cafeScore > cafeBest) {
+                    cafeBest = cafeScore;
+                    safeStorageSet('cozyCafeBest', String(cafeBest));
+                    document.getElementById('cafe-best').innerText = cafeBest;
+                }
+
+                document.getElementById('cafe-status').innerText =
+                    combo > 1 ? `Nice ${combo}x streak! +${points} pts 💖` : `Sweet! +${points} pts ✨`;
+
+                currentMatches.forEach(({ r, c }) => {
+                    cafeBoard[r][c] = '';
+                });
+                renderCafeBoard();
+                await sleep(190);
+
+                for (let c = 0; c < CAFE_SIZE; c++) {
+                    let writeRow = CAFE_SIZE - 1;
+                    for (let r = CAFE_SIZE - 1; r >= 0; r--) {
+                        if (cafeBoard[r][c] !== '') {
+                            cafeBoard[writeRow][c] = cafeBoard[r][c];
+                            if (writeRow !== r) cafeBoard[r][c] = '';
+                            writeRow--;
+                        }
+                    }
+                    for (let r = writeRow; r >= 0; r--) {
+                        cafeBoard[r][c] = CAFE_ITEMS[Math.floor(Math.random() * CAFE_ITEMS.length)];
+                    }
+                }
+                renderCafeBoard();
+                await sleep(210);
+
+                currentMatches = findAllMatches();
+                combo++;
+            }
+
+            document.getElementById('cafe-combo').innerText = '1x';
+            if (!hasPossibleMoves()) {
+                document.getElementById('cafe-status').innerText = 'Fresh tray coming right up! 🔀';
+                await sleep(320);
+                shuffleCafeBoard(false);
+            }
+            isProcessingBoard = false;
+        }
+
+        function findAllMatches() {
+            const matchedSet = new Set();
+            for (let r = 0; r < CAFE_SIZE; r++) {
+                let c = 0;
+                while (c < CAFE_SIZE) {
+                    const item = cafeBoard[r][c];
+                    let end = c + 1;
+                    while (end < CAFE_SIZE && cafeBoard[r][end] === item) end++;
+                    if (item && end - c >= 3) {
+                        for (let k = c; k < end; k++) matchedSet.add(`${r},${k}`);
+                    }
+                    c = end;
+                }
+            }
+            for (let c = 0; c < CAFE_SIZE; c++) {
+                let r = 0;
+                while (r < CAFE_SIZE) {
+                    const item = cafeBoard[r][c];
+                    let end = r + 1;
+                    while (end < CAFE_SIZE && cafeBoard[end][c] === item) end++;
+                    if (item && end - r >= 3) {
+                        for (let k = r; k < end; k++) matchedSet.add(`${k},${c}`);
+                    }
+                    r = end;
+                }
+            }
+            return Array.from(matchedSet).map(key => {
+                const [r, c] = key.split(',').map(Number);
+                return { r, c };
+            });
+        }
+
+        function hasPossibleMoves() {
+            for (let r = 0; r < CAFE_SIZE; r++) {
+                for (let c = 0; c < CAFE_SIZE; c++) {
+                    if (c + 1 < CAFE_SIZE) {
+                        swapRaw(r, c, r, c + 1);
+                        const ok = findAllMatches().length > 0;
+                        swapRaw(r, c, r, c + 1);
+                        if (ok) return true;
+                    }
+                    if (r + 1 < CAFE_SIZE) {
+                        swapRaw(r, c, r + 1, c);
+                        const ok = findAllMatches().length > 0;
+                        swapRaw(r, c, r + 1, c);
+                        if (ok) return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function swapRaw(r1, c1, r2, c2) {
+            const t = cafeBoard[r1][c1];
+            cafeBoard[r1][c1] = cafeBoard[r2][c2];
+            cafeBoard[r2][c2] = t;
+        }
+
+        function shuffleCafeBoard(manual = false) {
+            if (manual && isProcessingBoard) return;
+            selectedTile = null;
+            buildValidCafeBoard();
+            renderCafeBoard();
+            document.getElementById('cafe-status').innerText = 'Treats mixed up! Keep playing ✨';
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        /* SIX ORDERED CARE VOUCHERS (FRESH 3 PER VISIT • NO DAILY LOCK • FIRESTORE) */
+        const VISIT_VOUCHER_LIMIT = 3;
+        const visitSessionId = `visit_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        let visitVoucherClaims = [];
+
+        const CARE_VOUCHERS = [
+            { id: 'cuddles', order: 1, title: 'Cuddles', emoji: '🧸🤍', description: 'Soft, unhurried cuddles whenever you want to feel close and calm.' },
+            { id: 'hanging-out', order: 2, title: 'Hanging out', emoji: '🌿☕', description: 'Just spending easy, unhurried time together doing whatever feels nice.' },
+            { id: 'date', order: 3, title: 'Date', emoji: '🕯️🌸', description: 'A proper sweet date planned with care for you, BANGARAMU.' },
+            { id: 'unlimited-calls', order: 4, title: 'Unlimited calls', emoji: '📞✨', description: 'Call me whenever you want—for long talks, quiet company, or late-night check-ins.' },
+            { id: 'hugs', order: 5, title: 'Hugs', emoji: '🤗💗', description: 'Warm, tight hugs ready anytime you need a comforting reset.' },
+            { id: 'kisses', order: 6, title: 'Kisses', emoji: '😘🌹', description: 'Sweet little kisses reserved for my favorite person, SATHU.' }
+        ];
+
+        function getTodayDateKey() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function getCurrentVisitVouchers() {
+            return visitVoucherClaims.slice(0, VISIT_VOUCHER_LIMIT);
+        }
+
+        function showVoucherFeedback(message, isError = false) {
+            const banner = document.getElementById('voucher-feedback-banner');
+            if (!banner) return;
+            banner.innerText = message;
+            banner.className = `max-w-xl mx-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold text-center border animate-fade-in ${
+                isError
+                    ? 'bg-rose-50 border-rose-300 text-rose-800'
+                    : 'bg-softTeal/50 border-scrubTeal/40 text-wineRose'
+            }`;
+            banner.classList.remove('hidden');
+        }
+
+        function renderCareVouchers() {
+            const claimedList = getCurrentVisitVouchers();
+            const claimedCount = claimedList.length;
+            const remainingCount = Math.max(0, VISIT_VOUCHER_LIMIT - claimedCount);
+
+            document.getElementById('voucher-quota-readout').innerText =
+                `${claimedCount} / ${VISIT_VOUCHER_LIMIT} chosen this visit • ${remainingCount} left this visit`;
+            document.getElementById('voucher-visit-badge').innerText = `Fresh Visit • ${remainingCount} Left`;
+
+            const grid = document.getElementById('vouchers-grid');
+            grid.innerHTML = '';
+
+            CARE_VOUCHERS.forEach((voucher) => {
+                const matchingClaims = claimedList.filter(c => c.voucherId === voucher.id);
+                const isSelectedInVisit = matchingClaims.length > 0;
+                const quotaReached = claimedCount >= VISIT_VOUCHER_LIMIT;
+
+                const card = document.createElement('div');
+                card.className = `romantic-card rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden transition-all ${
+                    isSelectedInVisit
+                        ? 'border-2 border-deepRose/50 bg-blush/35'
+                        : quotaReached
+                            ? 'opacity-70'
+                            : 'romantic-card-lift cursor-pointer'
+                }`;
+
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-bold bg-blush text-deepRose px-2.5 py-0.5 rounded-full">#0${voucher.order}</span>
+                            <span class="font-mono text-[11px] font-bold uppercase tracking-wider ${
+                                isSelectedInVisit ? 'text-deepRose' : 'text-scrubTeal'
+                            }">
+                                ${isSelectedInVisit ? `Chosen (${matchingClaims.length}x)` : `${remainingCount} left this visit`}
+                            </span>
+                        </div>
+                        <div class="text-3xl pt-1">${voucher.emoji}</div>
+                        <h3 class="font-serif text-xl font-bold text-wineRose">${escapeHTML(voucher.title)}</h3>
+                        <p class="text-xs text-wineRose/80 font-medium leading-relaxed">${escapeHTML(voucher.description)}</p>
+                    </div>
+
+                    <div class="pt-4 mt-3 border-t border-blush/70 flex items-center justify-between gap-2">
+                        <span class="font-mono text-[11px] font-bold text-wineRose/65">
+                            ${isSelectedInVisit ? 'Sent to KANDAAA ✓' : 'Tap to choose'}
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full ${
+                            isSelectedInVisit
+                                ? 'bg-deepRose text-white'
+                                : quotaReached
+                                    ? 'bg-slate-200 text-slate-600'
+                                    : 'bg-blush text-deepRose'
+                        }">
+                            ${isSelectedInVisit ? 'Chosen 💖' : quotaReached ? '3 / 3 Chosen' : 'Choose Voucher'}
+                        </span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => claimCareVoucher(voucher));
+                grid.appendChild(card);
+            });
+        }
+
+        async function claimCareVoucher(voucher) {
+            if (visitVoucherClaims.length >= VISIT_VOUCHER_LIMIT) {
+                showVoucherFeedback(
+                    `You can only choose ${VISIT_VOUCHER_LIMIT} care coupons per visit, SATHU! Re-enter the website anytime for a fresh set of 3 picks.`,
+                    true
+                );
+                return;
+            }
+
+            const noteInput = document.getElementById('voucher-claim-note');
+            const customNote = noteInput ? noteInput.value.trim() : '';
+
+            const claimEntry = {
+                voucherId: voucher.id,
+                voucherOrder: voucher.order,
+                voucherTitle: voucher.title,
+                note: customNote,
+                visitSessionId: visitSessionId,
+                dateKey: getTodayDateKey(),
+                claimedAt: new Date().toISOString()
+            };
+
+            visitVoucherClaims.push(claimEntry);
+            renderCareVouchers();
+            triggerConfettiBurst();
+
+            const leftThisVisit = Math.max(0, VISIT_VOUCHER_LIMIT - visitVoucherClaims.length);
+            let cloudOk = false;
+            const firestoreDb = tryInitFirestore();
+
+            if (firestoreDb) {
+                try {
+                    const docPayload = {
+                        ...claimEntry,
+                        recipient: 'SATHU'
+                    };
+                    if (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue) {
+                        docPayload.serverTimestamp = firebase.firestore.FieldValue.serverTimestamp();
+                    }
+                    await firestoreDb.collection('sathwika_voucher_claims').add(docPayload);
+                    cloudOk = true;
+                } catch (err) {
+                    console.warn('Firestore voucher claim warning:', err);
+                }
+            }
+
+            if (noteInput && customNote) {
+                noteInput.value = '';
+            }
+
+            if (cloudOk) {
+                showVoucherFeedback(
+                    `Chose "${voucher.title}"! Logged in my notes for KANDAAA (${leftThisVisit} coupon${leftThisVisit === 1 ? '' : 's'} left this visit). 💖`,
+                    false
+                );
+            } else {
+                showVoucherFeedback(
+                    `Chose "${voucher.title}" for this visit (${leftThisVisit} left this visit)—included with your notes! 💖`,
+                    false
+                );
+            }
+        }
+
+        /* SEVEN ROMANTIC CHARTING QUESTIONS */
+        const DEFAULT_QUESTIONS = [
+            { id: 'q1', label: '1. Where would your heart love our next sweet date to be, BANGARAMU?', placeholder: 'A quiet cafe, scenic spot, late-night drive, or somewhere cozy...' },
+            { id: 'q2', label: '2. How can I make your day a little softer and brighter when you need it most?', placeholder: 'Tell me what cheers you up best, SATHU CHINNA...' },
+            { id: 'q3', label: '3. What kind of weekend plans with me would make you smile the widest?', placeholder: 'Slow mornings, food stops, movies, or peaceful time together...' },
+            { id: 'q4', label: '4. Would you love to recreate some sweet moments together to the "Maate Vinadhuga" song?', placeholder: 'Tell me which vibe or scene you imagine...' },
+            { id: 'q5', label: '5. Is there anything fun or playful you want us to do together soon, KANDAAA?', placeholder: 'Any fun idea, game, outing, or little adventure...' },
+            { id: 'q6', label: '6. How can I grow and become an even better boyfriend for you, SATHU?', placeholder: 'Be gentle and honest—I always want to show up better for you...' },
+            { id: 'q7', label: '7. Write whatever you want to type—just yap anything on your mind, I am reading every word.', placeholder: 'Random thoughts, stories, feelings, wishes—let it all out...' }
+        ];
+
+        let chartingQuestions = DEFAULT_QUESTIONS;
+        try {
+            const savedQs = JSON.parse(safeStorageGet('shishirCustomQuestions', 'null'));
+            if (Array.isArray(savedQs) && savedQs.length === 7) {
+                chartingQuestions = savedQs;
+            }
+        } catch (err) {}
+
+        let latestCompiledSummary = '';
+
+        function renderQuestionsForm() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            chartingQuestions.forEach((q, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'bg-cream/90 p-4 sm:p-5 rounded-2xl border border-blush space-y-2';
+                wrapper.innerHTML = `
+                    <label for="ans-${idx}" class="block font-bold text-sm sm:text-base text-wineRose">
+                        ${escapeHTML(q.label)}
+                    </label>
+                    <textarea id="ans-${idx}" rows="2" required placeholder="${escapeHTML(q.placeholder || 'Write your answer here...')}"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush focus:border-deepRose focus:outline-none text-sm text-wineRose font-medium"></textarea>
+                `;
+                container.appendChild(wrapper);
+            });
+        }
+
+        function toggleQuestionsEditor() {
+            const formEl = document.getElementById('charting-form');
+            const editorEl = document.getElementById('questions-editor');
+            const btnEl = document.getElementById('toggle-edit-questions-btn');
+
+            if (editorEl.classList.contains('hidden')) {
+                const list = document.getElementById('editable-questions-list');
+                list.innerHTML = '';
+                chartingQuestions.forEach((q) => appendEditableQuestionRow(list, q.label));
+                formEl.classList.add('hidden');
+                editorEl.classList.remove('hidden');
+                btnEl.innerText = '✖️ Cancel Edit';
+            } else {
+                editorEl.classList.add('hidden');
+                formEl.classList.remove('hidden');
+                btnEl.innerText = '✏️ Edit Prompts';
+            }
+        }
+
+        function appendEditableQuestionRow(container, textValue = '') {
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-2';
+            row.innerHTML = `
+                <input type="text" value="${escapeHTML(textValue)}" placeholder="Enter prompt..."
+                    class="edit-q-input flex-1 px-3.5 py-2 rounded-xl bg-white border border-blush text-sm font-medium text-wineRose focus:border-deepRose focus:outline-none">
+                <button type="button" onclick="this.parentElement.remove()" class="text-xs font-bold text-deepRose hover:bg-blush px-2.5 py-2 rounded-lg" title="Remove prompt">✕</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function addNewQuestionField() {
+            const list = document.getElementById('editable-questions-list');
+            appendEditableQuestionRow(list, `${list.children.length + 1}. `);
+        }
+
+        function saveEditedQuestions() {
+            const inputs = document.querySelectorAll('.edit-q-input');
+            const updated = [];
+            inputs.forEach((inp, idx) => {
+                const val = inp.value.trim();
+                if (val) {
+                    updated.push({ id: `q${idx + 1}`, label: val, placeholder: 'Write your answer here...' });
+                }
+            });
+            if (updated.length > 0) {
+                chartingQuestions = updated;
+                safeStorageSet('shishirCustomQuestions', JSON.stringify(chartingQuestions));
+            }
+            renderQuestionsForm();
+
+            document.getElementById('questions-editor').classList.add('hidden');
+            document.getElementById('charting-form').classList.remove('hidden');
+            document.getElementById('toggle-edit-questions-btn').innerText = '✏️ Edit Prompts';
+        }
+
+        function showChartError(message) {
+            const banner = document.getElementById('chart-error-banner');
+            if (!banner) return;
+            banner.innerText = message;
+            banner.classList.remove('hidden');
+        }
+
+        function hideChartError() {
+            const banner = document.getElementById('chart-error-banner');
+            if (!banner) return;
+            banner.innerText = '';
+            banner.classList.add('hidden');
+        }
+
+        async function handleChartSubmit(e) {
+            e.preventDefault();
+            hideChartError();
+
+            const submitBtn = document.getElementById('submit-chart-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Sending Answers... ⏳';
+
+            const selectedThisVisit = getCurrentVisitVouchers();
+            const voucherTitlesVisit = selectedThisVisit.map(v => v.voucherTitle);
+
+            const lines = ['💌 SATHU\'S ANSWERS FOR KANDAAA ❤️', '-----------------------------------'];
+            const answersMap = {};
+            const questionList = [];
+
+            chartingQuestions.forEach((q, idx) => {
+                const ansEl = document.getElementById(`ans-${idx}`);
+                const answer = ansEl ? ansEl.value.trim() : '';
+                lines.push(`\n${q.label}\n→ ${answer}`);
+                answersMap[q.label] = answer;
+                questionList.push({ question: q.label, answer });
+            });
+
+            lines.push(
+                `\n🎟️ Care Coupons Selected This Visit: ${
+                    voucherTitlesVisit.length > 0 ? voucherTitlesVisit.join(', ') : 'None yet'
+                }`
+            );
+
+            latestCompiledSummary = lines.join('\n');
+            document.getElementById('compiled-answers-preview').innerText = latestCompiledSummary;
+            document.getElementById('whatsapp-share-link').href =
+                `https://wa.me/?text=${encodeURIComponent(latestCompiledSummary)}`;
+
+            const recordPayload = {
+                answers: answersMap,
+                questions: questionList,
+                visitSessionId: visitSessionId,
+                selectedVouchersThisVisit: selectedThisVisit,
+                selectedVoucherTitlesThisVisit: voucherTitlesVisit,
+                dateKey: getTodayDateKey(),
+                submittedAt: new Date().toISOString(),
+                userAgent: navigator.userAgent
+            };
+
+            try {
+                const cachedVault = JSON.parse(safeStorageGet('shishirVaultCache', '[]'));
+                cachedVault.unshift(recordPayload);
+                safeStorageSet('shishirVaultCache', JSON.stringify(cachedVault));
+            } catch (err) {}
+
+            let savedToCloud = false;
+            let cloudErrorDetail = '';
+            const firestoreDb = tryInitFirestore();
+
+            if (firestoreDb) {
+                try {
+                    const firestoreDoc = { ...recordPayload };
+                    if (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue) {
+                        firestoreDoc.serverTimestamp = firebase.firestore.FieldValue.serverTimestamp();
+                    }
+                    await firestoreDb.collection('sathwika_responses').add(firestoreDoc);
+                    savedToCloud = true;
+                } catch (err) {
+                    cloudErrorDetail = err && err.message ? err.message : 'Unable to reach Firestore.';
+                }
+            } else {
+                cloudErrorDetail = 'Firestore SDK unavailable in this preview.';
+            }
+
+            const titleEl = document.getElementById('submit-result-title');
+            const subEl = document.getElementById('submit-result-subtitle');
+
+            if (savedToCloud) {
+                titleEl.innerText = 'Sent Straight to My Notes! 💖';
+                subEl.innerText = 'Saved online in sathwika_responses with this visit\'s selected coupons';
+            } else {
+                titleEl.innerText = 'Answers Ready to Send! 💌';
+                subEl.innerText = 'Saved locally—use Copy or WhatsApp below to send right to me';
+                showChartError(
+                    `Your answers are safely shown below (${cloudErrorDetail}). You can still copy or send them via WhatsApp!`
+                );
+            }
+
+            document.getElementById('chart-submitted-box').classList.remove('hidden');
+            triggerConfettiBurst();
+
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'Send My Answers 💌';
+        }
+
+        function copyAnswersToClipboard() {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = latestCompiledSummary;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            const feedback = document.getElementById('copy-feedback-msg');
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 2800);
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        /* QUIET CLOSING NOTE EDITING */
+        let isEditingLetter = false;
+        function toggleLetterEdit() {
+            const displayEl = document.getElementById('letter-display');
+            const editorEl = document.getElementById('letter-editor');
+            const textareaEl = document.getElementById('letter-textarea');
+            const btnEl = document.getElementById('edit-letter-btn');
+
+            if (!isEditingLetter) {
+                textareaEl.value = displayEl.innerText;
+                displayEl.classList.add('hidden');
+                editorEl.classList.remove('hidden');
+                btnEl.innerText = '✖️ Cancel';
+                isEditingLetter = true;
+            } else {
+                editorEl.classList.add('hidden');
+                displayEl.classList.remove('hidden');
+                btnEl.innerText = '✏️ Edit Note';
+                isEditingLetter = false;
+            }
+        }
+
+        function saveLetterEdit() {
+            const displayEl = document.getElementById('letter-display');
+            const editorEl = document.getElementById('letter-editor');
+            const textareaEl = document.getElementById('letter-textarea');
+            const btnEl = document.getElementById('edit-letter-btn');
+
+            const updatedText = textareaEl.value.trim();
+            if (updatedText) {
+                displayEl.innerText = updatedText;
+            }
+
+            editorEl.classList.add('hidden');
+            displayEl.classList.remove('hidden');
+            btnEl.innerText = '✏️ Edit Note';
+            isEditingLetter = false;
+            triggerConfettiBurst();
+        }
+
+        /* SAVED NOTES & VOUCHER CLAIMS MODAL */
+        function openVaultModal() {
+            const modal = document.getElementById('vault-modal');
+            const vouchersListEl = document.getElementById('vault-vouchers-list');
+            const listEl = document.getElementById('vault-local-list');
+            const statusEl = document.getElementById('vault-fb-status');
+            statusEl.innerText = tryInitFirestore() ? 'Connected & Ready' : 'Offline Backup Only';
+
+            const visitClaims = getCurrentVisitVouchers();
+            if (visitClaims.length === 0) {
+                vouchersListEl.innerHTML = `<p class="text-wineRose/65 italic bg-cream p-3 rounded-xl border border-blush">No care coupons selected in this visit yet (0 / ${VISIT_VOUCHER_LIMIT}).</p>`;
+            } else {
+                vouchersListEl.innerHTML = visitClaims.map((c, idx) =>
+                    `<div class="bg-cream p-2.5 rounded-xl border border-blush flex items-center justify-between gap-2">
+                        <span class="font-bold text-wineRose">#${idx + 1}. ${escapeHTML(c.voucherTitle)}</span>
+                        <span class="text-wineRose/65 truncate">${c.note ? escapeHTML(c.note) : 'No extra note'}</span>
+                    </div>`
+                ).join('');
+            }
+
+            let cached = [];
+            try {
+                cached = JSON.parse(safeStorageGet('shishirVaultCache', '[]'));
+            } catch (err) {
+                cached = [];
+            }
+
+            if (cached.length === 0) {
+                listEl.innerHTML = `<p class="text-wineRose/65 italic bg-cream p-3 rounded-xl border border-blush">No answers saved on this browser yet.</p>`;
+            } else {
+                listEl.innerHTML = cached.map((entry, idx) => {
+                    const dateStr = new Date(entry.submittedAt).toLocaleString();
+                    const qaHtml = (entry.questions || []).map(item =>
+                        `<div class="mt-1.5"><span class="font-bold text-wineRose">${escapeHTML(item.question)}</span><br><span class="text-scrubTeal font-semibold">→ ${escapeHTML(item.answer)}</span></div>`
+                    ).join('');
+                    const vList = Array.isArray(entry.selectedVoucherTitlesThisVisit) && entry.selectedVoucherTitlesThisVisit.length > 0
+                        ? entry.selectedVoucherTitlesThisVisit.join(', ')
+                        : 'None';
+                    return `<div class="bg-cream p-3.5 rounded-2xl border border-blush"><div class="font-mono font-bold text-deepRose">Submission #${cached.length - idx} • ${escapeHTML(dateStr)}</div><div class="text-[11px] font-bold text-wineRose/75 mt-1">Visit Coupons: ${escapeHTML(vList)}</div>${qaHtml}</div>`;
+                }).join('');
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeVaultModal() {
+            document.getElementById('vault-modal').classList.add('hidden');
+        }
+
+        /* BOTTOM-RIGHT MARKUP MODE TOOL */
+        let markupEnabled = false;
+        let markupBoxes = [];
+        let selectedMarkupId = null;
+        let isDrawingBox = false;
+        let drawStart = { x: 0, y: 0 };
+        let drawCurrent = { x: 0, y: 0 };
+
+        function toggleMarkupMode() {
+            markupEnabled = !markupEnabled;
+            const btn = document.getElementById('markup-toggle-btn');
+            const label = document.getElementById('markup-toggle-label');
+            const icon = document.getElementById('markup-toggle-icon');
+            const summaryBtn = document.getElementById('markup-summary-btn');
+
+            if (markupEnabled) {
+                document.body.classList.add('markup-active');
+                btn.classList.remove('bg-wineRose', 'hover:bg-deepRose');
+                btn.classList.add('bg-scrubTeal', 'hover:bg-teal-700');
+                icon.innerText = '✏️';
+                label.innerText = 'Markup Mode: ON';
+                summaryBtn.classList.remove('hidden');
+                summaryBtn.classList.add('inline-flex');
+            } else {
+                document.body.classList.remove('markup-active');
+                isDrawingBox = false;
+                hideDraftBox();
+                closeMarkupPopover();
+                btn.classList.remove('bg-scrubTeal', 'hover:bg-teal-700');
+                btn.classList.add('bg-wineRose', 'hover:bg-deepRose');
+                icon.innerText = '🖍️';
+                label.innerText = 'Markup Mode: OFF';
+                if (markupBoxes.length === 0) {
+                    toggleMarkupSummaryPanel(false);
+                    summaryBtn.classList.add('hidden');
+                    summaryBtn.classList.remove('inline-flex');
+                }
+            }
+        }
+
+        function detectSectionAtViewportPoint(clientX, clientY) {
+            const layer = document.getElementById('markup-canvas-layer');
+            const prevDisplay = layer.style.display;
+            layer.style.display = 'none';
+            const el = document.elementFromPoint(clientX, clientY);
+            layer.style.display = prevDisplay || '';
+
+            if (!el) return 'General Page';
+            const sectionEl = el.closest('section[id], header, footer');
+            if (!sectionEl) return 'General Page';
+
+            const map = {
+                'hero-section': 'Hero For SATHU',
+                'notes-cards-section': 'Little Things About SATHU CHINNA',
+                'heartbeat-section': 'Heartbeat & Match Scanner',
+                'quick-question-section': 'Running "No" Date Question',
+                'cafe-game-section': 'Cozy Cafe Match-3',
+                'vouchers-section': 'Six Care Vouchers',
+                'poem-section': 'Poem For SATHU CHINNA',
+                'charting-section': 'Seven Little Prompts'
+            };
+            if (sectionEl.id && map[sectionEl.id]) return map[sectionEl.id];
+            if (sectionEl.tagName === 'HEADER') return 'Top Hero';
+            if (sectionEl.tagName === 'FOOTER') return 'Footer';
+
+            const heading = sectionEl.querySelector('h2');
+            return heading ? heading.innerText.trim() : 'Page Section';
+        }
+
+        function initMarkupCanvasListeners() {
+            const layer = document.getElementById('markup-canvas-layer');
+            if (!layer) return;
+
+            layer.addEventListener('pointerdown', (e) => {
+                if (!markupEnabled) return;
+                if (e.target.closest('.markup-box')) return;
+                if (e.target.closest('#markup-note-popover') || e.target.closest('#markup-summary-panel') || e.target.closest('#markup-floating-bar')) return;
+
+                isDrawingBox = true;
+                drawStart = { x: e.clientX, y: e.clientY };
+                drawCurrent = { x: e.clientX, y: e.clientY };
+                closeMarkupPopover();
+                updateDraftBox();
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDrawingBox) return;
+                drawCurrent = { x: e.clientX, y: e.clientY };
+                updateDraftBox();
+            });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!isDrawingBox) return;
+                isDrawingBox = false;
+                drawCurrent = { x: e.clientX, y: e.clientY };
+                hideDraftBox();
+
+                const left = Math.min(drawStart.x, drawCurrent.x);
+                const top = Math.min(drawStart.y, drawCurrent.y);
+                const width = Math.abs(drawCurrent.x - drawStart.x);
+                const height = Math.abs(drawCurrent.y - drawStart.y);
+
+                if (width < 18 || height < 18) return;
+
+                const sectionName = detectSectionAtViewportPoint(left + width / 2, top + height / 2);
+
+                const newBox = {
+                    id: Date.now() + Math.random(),
+                    number: markupBoxes.length + 1,
+                    left: Math.round(left),
+                    top: Math.round(top),
+                    width: Math.round(width),
+                    height: Math.round(height),
+                    section: sectionName,
+                    note: ''
+                };
+
+                markupBoxes.push(newBox);
+                selectedMarkupId = newBox.id;
+                renderMarkupBoxes();
+                refreshMarkupSummary();
+                openMarkupPopoverForBox(newBox);
+            });
+        }
+
+        function updateDraftBox() {
+            const draft = document.getElementById('markup-draft-box');
+            if (!draft) return;
+            draft.style.display = 'block';
+            draft.style.left = `${Math.min(drawStart.x, drawCurrent.x)}px`;
+            draft.style.top = `${Math.min(drawStart.y, drawCurrent.y)}px`;
+            draft.style.width = `${Math.abs(drawCurrent.x - drawStart.x)}px`;
+            draft.style.height = `${Math.abs(drawCurrent.y - drawStart.y)}px`;
+        }
+
+        function hideDraftBox() {
+            const draft = document.getElementById('markup-draft-box');
+            if (draft) draft.style.display = 'none';
+        }
+
+        function renderMarkupBoxes() {
+            const container = document.getElementById('markup-boxes-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            markupBoxes.forEach((box, idx) => {
+                box.number = idx + 1;
+                const el = document.createElement('div');
+                el.className = `markup-box ${box.id === selectedMarkupId ? 'selected' : ''}`;
+                el.style.left = `${box.left}px`;
+                el.style.top = `${box.top}px`;
+                el.style.width = `${box.width}px`;
+                el.style.height = `${box.height}px`;
+
+                const badge = document.createElement('span');
+                badge.className = 'markup-box-badge';
+                badge.innerText = `#${box.number}`;
+                el.appendChild(badge);
+
+                if (box.note && box.note.trim()) {
+                    const noteTag = document.createElement('div');
+                    noteTag.className = 'markup-box-note-preview';
+                    noteTag.innerText = box.note.trim();
+                    el.appendChild(noteTag);
+                }
+
+                el.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    selectedMarkupId = box.id;
+                    renderMarkupBoxes();
+                    openMarkupPopoverForBox(box);
+                });
+
+                container.appendChild(el);
+            });
+
+            document.getElementById('markup-pill-badge').innerText = String(markupBoxes.length);
+            document.getElementById('markup-summary-count').innerText = String(markupBoxes.length);
+        }
+
+        function openMarkupPopoverForBox(box) {
+            const popover = document.getElementById('markup-note-popover');
+            document.getElementById('markup-pop-badge').innerText = `#${box.number}`;
+            document.getElementById('markup-pop-section').innerText = box.section;
+            document.getElementById('markup-pop-coords').innerText = `Box (${box.left}, ${box.top}) • ${box.width}×${box.height}px`;
+            const inputEl = document.getElementById('markup-note-input');
+            inputEl.value = box.note || '';
+
+            popover.classList.remove('hidden');
+
+            const popW = Math.min(384, window.innerWidth - 32);
+            const popH = 190;
+            let popLeft = Math.min(box.left, window.innerWidth - popW - 16);
+            if (popLeft < 16) popLeft = 16;
+
+            let popTop = box.top + box.height + 12;
+            if (popTop + popH > window.innerHeight - 80) {
+                popTop = Math.max(16, box.top - popH - 12);
+            }
+
+            popover.style.left = `${popLeft}px`;
+            popover.style.top = `${popTop}px`;
+            setTimeout(() => inputEl.focus(), 25);
+        }
+
+        function closeMarkupPopover() {
+            const popover = document.getElementById('markup-note-popover');
+            if (popover) popover.classList.add('hidden');
+        }
+
+        function saveMarkupBoxNote() {
+            if (selectedMarkupId === null) return;
+            const box = markupBoxes.find(b => b.id === selectedMarkupId);
+            if (!box) return;
+            box.note = (document.getElementById('markup-note-input').value || '').trim();
+            renderMarkupBoxes();
+            refreshMarkupSummary();
+            closeMarkupPopover();
+        }
+
+        function deleteSelectedMarkupBox() {
+            if (selectedMarkupId === null) return;
+            markupBoxes = markupBoxes.filter(b => b.id !== selectedMarkupId);
+            selectedMarkupId = null;
+            closeMarkupPopover();
+            renderMarkupBoxes();
+            refreshMarkupSummary();
+        }
+
+        function clearAllMarkupBoxes() {
+            markupBoxes = [];
+            selectedMarkupId = null;
+            closeMarkupPopover();
+            renderMarkupBoxes();
+            refreshMarkupSummary();
+        }
+
+        function toggleMarkupSummaryPanel(forceState) {
+            const panel = document.getElementById('markup-summary-panel');
+            if (!panel) return;
+            const shouldShow = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+            if (shouldShow) {
+                refreshMarkupSummary();
+                panel.classList.remove('hidden');
+            } else {
+                panel.classList.add('hidden');
+            }
+        }
+
+        function refreshMarkupSummary() {
+            const listEl = document.getElementById('markup-summary-items');
+            const compiledEl = document.getElementById('markup-compiled-text');
+            document.getElementById('markup-pill-badge').innerText = String(markupBoxes.length);
+            document.getElementById('markup-summary-count').innerText = String(markupBoxes.length);
+
+            if (markupBoxes.length === 0) {
+                listEl.innerHTML = `<p class="text-wineRose/65 italic bg-cream p-3 rounded-2xl border border-blush">Turn on Markup Mode and drag a box over any spot you want to change.</p>`;
+                compiledEl.innerText = '';
+                return;
+            }
+
+            listEl.innerHTML = markupBoxes.map(box => {
+                const noteText = box.note ? escapeHTML(box.note) : '<span class="italic text-wineRose/50">No note added yet</span>';
+                return `
+                    <div onclick="focusMarkupBox(${box.id})" class="cursor-pointer bg-cream hover:bg-blush/50 p-3 rounded-2xl border border-blush transition-colors space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono font-bold text-deepRose">#${box.number} • ${escapeHTML(box.section)}</span>
+                            <span class="font-mono text-[10px] text-wineRose/60">(${box.left}, ${box.top})</span>
+                        </div>
+                        <p class="text-wineRose font-semibold">${noteText}</p>
+                    </div>
+                `;
+            }).join('');
+
+            const summaryLines = [
+                '🛠️ PREVIEW MARKUP CHANGE SUMMARY (TO MY ONLY, SATHU ❤️)',
+                '--------------------------------------------------------'
+            ];
+            markupBoxes.forEach(box => {
+                const suggestion = box.note || '(Box marked without note)';
+                summaryLines.push(
+                    `#${box.number} [${box.section} | x:${box.left}, y:${box.top}, ${box.width}x${box.height}px]: ${suggestion}`
+                );
+            });
+            compiledEl.innerText = summaryLines.join('\n');
+        }
+
+        function focusMarkupBox(boxId) {
+            const box = markupBoxes.find(b => b.id === boxId);
+            if (!box) return;
+            selectedMarkupId = box.id;
+            renderMarkupBoxes();
+            openMarkupPopoverForBox(box);
+        }
+
+        function copyMarkupSummary() {
+            const compiledEl = document.getElementById('markup-compiled-text');
+            if (!compiledEl || !compiledEl.innerText.trim()) return;
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = compiledEl.innerText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            const status = document.getElementById('markup-copy-status');
+            status.classList.remove('hidden');
+            setTimeout(() => status.classList.add('hidden'), 2400);
+        }
+
+        /* IMMEDIATE SAFE INITIALIZATION */
+        function bootApp() {
+            initFloatingHearts();
+            initECGCanvas();
+            initCafeGame();
+            renderCareVouchers();
+            renderQuestionsForm();
+            initMarkupCanvasListeners();
+            tryInitFirestore();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootApp);
+        } else {
+            bootApp();
+        }
+    </script>
+</body>
+</html>
